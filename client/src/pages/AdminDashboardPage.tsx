@@ -961,7 +961,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 {/* Event Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
                   {sortedEvents.map((event) => (
                     <EventCard
                       key={event.id}
@@ -1198,11 +1198,11 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
               ) : (
                 /* Tab 2: Clubs Directory */
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
                   {clubs.map((c) => (
                     <div
                       key={c.id}
-                      className="card-hover-lift admin-glass-card rounded-[6px] p-4 flex flex-col justify-between"
+                      className="card-hover-lift admin-glass-card rounded-[8px] p-5 flex flex-col justify-between"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
@@ -1278,10 +1278,12 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* Modals */}
-      <EventDetailModal
-        event={selectedEvent}
-        onClose={() => setSelectedEvent(null)}
-      />
+      {selectedEvent && (
+        <EventDetailModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+        />
+      )}
       {proposeModalOpen && (
         <ProposeEventModal
           onClose={() => setProposeModalOpen(false)}

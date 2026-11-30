@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { apiFeedback } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -17,7 +18,26 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  if (!eventId) return null;
+  React.useEffect(() => {
+    if (!eventId) return;
+    // Lock background page scroll while feedback modal is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [eventId, onClose]);
+
+  if (!eventId || typeof document === 'undefined') return null;
 
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
@@ -56,9 +76,18 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4">
-      <div className="relative bg-[var(--surface)] rounded-[6px] max-w-md w-full border border-[var(--border)] overflow-hidden text-[var(--text)]">
+  return createPortal(
+    <div
+      onClick={onClose}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md cursor-pointer select-none overscroll-contain"
+      style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[var(--surface)] rounded-[10px] max-w-md w-full max-h-[92vh] overflow-y-auto overscroll-contain border border-[var(--border)] text-[var(--text)] cursor-default shadow-2xl"
+      >
         <div className="p-5 border-b border-[var(--border)] relative bg-[var(--surface-alt)]">
           <button
             type="button"
@@ -145,6 +174,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

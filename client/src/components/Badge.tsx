@@ -14,13 +14,13 @@ export const StatusBadge: React.FC<BadgeProps> = ({ status }) => {
   let colorClass = 'text-[var(--muted)] bg-[var(--surface-alt)] border-[var(--border)]';
 
   if (s === 'APPROVED' || s === 'CONFIRMED') {
-    colorClass = 'text-[#2F6B4F] bg-[#E4EFE8] dark:text-[#7CC09E] dark:bg-[#1C2E25] border-transparent';
+    colorClass = 'text-[#15803D] bg-[#F0FDF4] dark:text-[#7CC09E] dark:bg-[#1C2E25] border-transparent';
   } else if (s === 'PENDING') {
-    colorClass = 'text-[#8A6414] bg-[#F4EBD3] dark:text-[#D9AE5B] dark:bg-[#33291A] border-transparent';
+    colorClass = 'text-[#B45309] bg-[#FFFBEB] dark:text-[#D9AE5B] dark:bg-[#33291A] border-transparent';
   } else if (s === 'REJECTED' || s === 'CANCELLED') {
-    colorClass = 'text-[#9B3A2D] bg-[#F4E1DD] dark:text-[#E08A7C] dark:bg-[#371E1A] border-transparent';
+    colorClass = 'text-[#B91C1C] bg-[#FEF2F2] dark:text-[#E08A7C] dark:bg-[#371E1A] border-transparent';
   } else if (s === 'COMPLETED' || s === 'ATTENDED') {
-    colorClass = 'text-[#35567A] bg-[#E1E9F2] dark:text-[#86A9D1] dark:bg-[#1A2433] border-transparent';
+    colorClass = 'text-[#1D4ED8] bg-[#EFF6FF] dark:text-[#86A9D1] dark:bg-[#1A2433] border-transparent';
   }
 
   return (
@@ -38,11 +38,11 @@ export const TypeBadge: React.FC<{ type?: string | null }> = ({ type }) => {
   // Subtle low-saturation border and surface for type badges
   let colorClass = 'text-[var(--text)] bg-[var(--surface-alt)] border-[var(--border)]';
   if (upper === 'WORKSHOP') {
-    colorClass = 'text-[#35567A] bg-[#E1E9F2] dark:text-[#86A9D1] dark:bg-[#1A2433] border-transparent';
+    colorClass = 'text-[#1D4ED8] bg-[#EFF6FF] dark:text-[#86A9D1] dark:bg-[#1A2433] border-transparent';
   } else if (upper === 'SEMINAR') {
-    colorClass = 'text-[#2F6B4F] bg-[#E4EFE8] dark:text-[#7CC09E] dark:bg-[#1C2E25] border-transparent';
+    colorClass = 'text-[#15803D] bg-[#F0FDF4] dark:text-[#7CC09E] dark:bg-[#1C2E25] border-transparent';
   } else if (upper === 'HACKATHON' || upper === 'COMPETITION') {
-    colorClass = 'text-[#8A6414] bg-[#F4EBD3] dark:text-[#D9AE5B] dark:bg-[#33291A] border-transparent';
+    colorClass = 'text-[#B45309] bg-[#FFFBEB] dark:text-[#D9AE5B] dark:bg-[#33291A] border-transparent';
   }
 
   return (

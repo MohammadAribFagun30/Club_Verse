@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  /* LIGHT THEME (Brown #3B2418 & Cream #F2E8DA Cozy Palette) */
-  --bg: #F2E8DA;
+  /* LIGHT THEME (BeingHonest Clean Warm Linen & Obsidian Palette) */
+  --bg: #FAF8F5;
   --surface: #FFFFFF;
-  --surface-alt: #E9DECC;
-  --border: #DBCDBA;
-  --text: #3B2418;
-  --muted: #7E6A5A;
-  --primary: #3B2418;
-  --primary-hover: #26160E;
-  --primary-contrast: #F2E8DA;
-  --highlight: #B36836;
+  --surface-alt: #F4EFEB;
+  --border: #E8E2D9;
+  --text: #1C1917;
+  --muted: #78716C;
+  --primary: #18181B;
+  --primary-hover: #27272A;
+  --primary-contrast: #FFFFFF;
+  --highlight: #C2410C;
 
   /* STATUS COLORS (Light) */
-  --status-approved-text: #2F6B4F;
-  --status-approved-bg: #E4EFE8;
-  --status-pending-text: #8A6414;
-  --status-pending-bg: #F4EBD3;
-  --status-rejected-text: #9B3A2D;
-  --status-rejected-bg: #F4E1DD;
-  --status-attended-text: #35567A;
-  --status-attended-bg: #E1E9F2;
+  --status-approved-text: #15803D;
+  --status-approved-bg: #F0FDF4;
+  --status-pending-text: #B45309;
+  --status-pending-bg: #FFFBEB;
+  --status-rejected-text: #B91C1C;
+  --status-rejected-bg: #FEF2F2;
+  --status-attended-text: #3730A3;
+  --status-attended-bg: #EEF2FF;
 
   color-scheme: light;
 }
@@ -65,13 +65,14 @@ html.dark, [data-theme="dark"] {
   }
 
   body {
-    font-family: 'Instrument Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Instrument Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 15px;
     line-height: 1.6;
     background-color: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
   }
 
   html.dark body {
@@ -85,12 +86,16 @@ html.dark, [data-theme="dark"] {
     transition-timing-function: ease;
   }
 
-  /* Headings: Fraunces (weight 600, letter-spacing -0.01em) */
+  /* Headings: Clean, modern Outfit (from BeingHonest reference) */
   h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--text);
+  }
+
+  .font-brand, .font-editorial {
+    font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
   }
 
   /* Numbers, IDs, amounts, pass numbers (REG-12), dates in tables: IBM Plex Mono */
@@ -185,7 +190,7 @@ html.dark, [data-theme="dark"] {
   background-color: var(--primary-hover);
   border-color: var(--primary-hover);
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 22px -2px rgba(179, 104, 54, 0.45), 0 3px 8px -1px rgba(179, 104, 54, 0.25) !important;
+  box-shadow: 0 4px 14px -1px rgba(0, 0, 0, 0.20), 0 2px 6px -1px rgba(0, 0, 0, 0.10) !important;
 }
 html.dark .btn-primary:hover,
 [data-theme="dark"] .btn-primary:hover {
@@ -386,8 +391,9 @@ html.dark [class*="bg-[var(--surface-alt)]"],
 }
 html:not(.dark) .btn-secondary:hover,
 [data-theme="light"] .btn-secondary:hover {
-  box-shadow: 0 6px 18px -2px rgba(195, 25, 25, 0.38), 0 2px 6px -1px rgba(195, 25, 25, 0.20) !important;
-  border-color: rgba(195, 25, 25, 0.5) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px -2px rgba(45, 30, 20, 0.10), 0 2px 4px -1px rgba(45, 30, 20, 0.06) !important;
+  border-color: rgba(180, 130, 80, 0.35) !important;
 }
 html.dark .btn-secondary:hover,
 [data-theme="dark"] .btn-secondary:hover {
@@ -395,21 +401,22 @@ html.dark .btn-secondary:hover,
   border-color: rgba(65, 140, 255, 0.55) !important;
 }
 
-/* Card interactive hover shadow (No upward lift, deep bluish shadow) */
+/* Card interactive hover lift & smooth elevation */
 .card-hover-lift,
 .card-blue-shadow,
 .card-blue-shadow-static {
-  transition: box-shadow 200ms ease, border-color 180ms ease, background-color 150ms ease !important;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 180ms ease, background-color 150ms ease !important;
+  will-change: transform;
 }
 
-/* Light mode: Soft light reddish shadow normally, deep on hover */
+/* Light mode: Clean subtle shadow normally, smooth upward lift without reddish shadow on hover */
 html:not(.dark) .card-hover-lift,
 [data-theme="light"] .card-hover-lift,
 html:not(.dark) .card-blue-shadow,
 [data-theme="light"] .card-blue-shadow,
 html:not(.dark) .card-blue-shadow-static,
 [data-theme="light"] .card-blue-shadow-static {
-  box-shadow: 0 4px 16px -2px rgba(195, 25, 25, 0.12), 0 2px 6px -1px rgba(195, 25, 25, 0.06), 0 0 1px 1px rgba(195, 25, 25, 0.05) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03) !important;
 }
 
 html:not(.dark) .card-hover-lift:hover,
@@ -418,9 +425,9 @@ html:not(.dark) .card-blue-shadow:hover,
 [data-theme="light"] .card-blue-shadow:hover,
 html:not(.dark) .card-blue-shadow-static:hover,
 [data-theme="light"] .card-blue-shadow-static:hover {
-  transform: none !important;
-  border-color: rgba(195, 25, 25, 0.5) !important;
-  box-shadow: 0 16px 42px -4px rgba(195, 25, 25, 0.52), 0 6px 18px -2px rgba(195, 25, 25, 0.32), 0 0 1px 1px rgba(195, 25, 25, 0.22) !important;
+  transform: translateY(-3px) !important;
+  border-color: rgba(180, 130, 80, 0.30) !important;
+  box-shadow: 0 10px 24px -4px rgba(45, 30, 20, 0.08), 0 4px 8px -2px rgba(45, 30, 20, 0.04) !important;
 }
 
 /* Dark mode: Soft shadow normally, deep rich blue on hover */

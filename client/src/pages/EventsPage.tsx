@@ -330,7 +330,7 @@ export const EventsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
             {sortedEvents.map((event) => (
               <EventCard
                 key={event.id}
@@ -345,12 +345,14 @@ export const EventsPage: React.FC = () => {
       )}
 
       {/* Modals */}
-      <EventDetailModal
-        event={selectedEvent}
-        isRegistered={selectedEvent ? registeredEventIds.has(selectedEvent.id) : false}
-        onClose={() => setSelectedEvent(null)}
-        onRegister={isAdmin ? undefined : handleRegister}
-      />
+      {selectedEvent && (
+        <EventDetailModal
+          event={selectedEvent}
+          isRegistered={registeredEventIds.has(selectedEvent.id)}
+          onClose={() => setSelectedEvent(null)}
+          onRegister={isAdmin ? undefined : handleRegister}
+        />
+      )}
 
       {proposeModalOpen && (
         <ProposeEventModal

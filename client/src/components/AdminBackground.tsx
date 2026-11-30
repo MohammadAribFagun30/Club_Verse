@@ -4,10 +4,10 @@ export const AdminBackground: React.FC = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
       {/* 1. Architectural CAD Dot Matrix Canvas */}
-      <div className="absolute inset-0 bg-[radial-gradient(#3B2418_1.3px,transparent_1.3px)] dark:bg-[radial-gradient(#ECE8DC_1.3px,transparent_1.3px)] [background-size:26px_26px] opacity-[0.14] dark:opacity-[0.18]" />
+      <div className="absolute inset-0 bg-[radial-gradient(#1C1917_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.3px,transparent_1.3px)] [background-size:26px_26px] opacity-[0.05] dark:opacity-[0.18]" />
 
       {/* 2. Fine Engineering & Command Coordinate Grid Accent */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#3B2418_1px,transparent_1px),linear-gradient(to_bottom,#3B2418_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ECE8DC_1px,transparent_1px),linear-gradient(to_bottom,#ECE8DC_1px,transparent_1px)] [background-size:104px_104px] opacity-[0.045] dark:opacity-[0.08]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1C1917_1px,transparent_1px),linear-gradient(to_bottom,#1C1917_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ECE8DC_1px,transparent_1px),linear-gradient(to_bottom,#ECE8DC_1px,transparent_1px)] [background-size:104px_104px] opacity-[0.025] dark:opacity-[0.08]" />
 
       {/* 3. Deep Ambient Glowing Floating Mesh Orbs (Slow Professional Drift) */}
       {/* Top Left / Brand Crest: Warm Campus Terracotta & Copper */}
@@ -31,7 +31,7 @@ export const AdminBackground: React.FC = () => {
       </div>
 
       {/* 5. Ambient Perimeter Framing Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(219,205,186,0.50)_100%)] dark:hidden" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(232,226,217,0.35)_100%)] dark:hidden" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(10,9,7,0.72)_100%)] hidden dark:block" />
     </div>
   );

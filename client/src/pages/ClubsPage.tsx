@@ -176,11 +176,11 @@ export const ClubsPage: React.FC = () => {
         </div>
       ) : (
         /* Tab 2: Clubs Directory */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {clubs.map((c) => (
             <div
               key={c.id}
-              className="card-hover-lift bg-[var(--surface)] rounded-[6px] p-4 border border-[var(--border)] flex flex-col justify-between"
+              className="card-hover-lift bg-[var(--surface)] rounded-[8px] p-5 border border-[var(--border)] flex flex-col justify-between"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">

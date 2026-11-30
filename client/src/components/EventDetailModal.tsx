@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { EventItem } from '../types';
 import { StatusBadge, TypeBadge } from './Badge';
 import { useAuth } from '../context/AuthContext';
@@ -29,7 +30,27 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 }) => {
   const { isAdmin } = useAuth();
   const { t } = useLanguage();
-  if (!event) return null;
+
+  React.useEffect(() => {
+    if (!event) return;
+    // Lock background page scroll while event modal is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [event, onClose]);
+
+  if (!event || typeof document === 'undefined') return null;
 
   const startDate = new Date(event.startTime);
   const endDate = new Date(event.endTime);
@@ -51,9 +72,18 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   const isApproved = event.status === 'APPROVED' && !isPast;
   const effectiveStatus = (event.status === 'APPROVED' && isPast) ? 'COMPLETED' : event.status;
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4">
-      <div className="relative bg-[var(--surface)] text-[var(--text)] rounded-[6px] max-w-2xl w-full border border-[var(--border)] overflow-hidden">
+  return createPortal(
+    <div
+      onClick={onClose}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md cursor-pointer select-none overscroll-contain"
+      style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[var(--surface)] text-[var(--text)] rounded-[10px] max-w-2xl w-full border border-[var(--border)] overflow-hidden cursor-default shadow-2xl"
+      >
         {/* Header bar */}
         <div className="bg-[var(--surface-alt)] p-5 border-b border-[var(--border)] relative">
           <button
@@ -187,6 +217,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
           ) : null}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

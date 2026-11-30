@@ -217,11 +217,11 @@ export const StudentPortalPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {registrations.map((reg) => (
                 <div
                   key={reg.id}
-                  className="card-hover-lift bg-[var(--surface)] rounded-[6px] p-4 border border-[var(--border)] flex flex-col justify-between space-y-3"
+                  className="card-hover-lift bg-[var(--surface)] rounded-[8px] p-5 border border-[var(--border)] flex flex-col justify-between space-y-3"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -333,11 +333,11 @@ export const StudentPortalPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {eligibleForFeedback.map((reg) => (
                 <div
                   key={reg.id}
-                  className="bg-[var(--surface)] p-4 rounded-[6px] border border-[var(--border)] flex flex-col justify-between space-y-3 card-blue-shadow-static"
+                  className="bg-[var(--surface)] p-5 rounded-[8px] border border-[var(--border)] flex flex-col justify-between space-y-3 card-blue-shadow-static"
                 >
                   <div>
                     <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#2E6B4D]/10 text-[#2E6B4D] text-[10px] font-mono font-medium mb-1">
@@ -385,7 +385,7 @@ export const StudentPortalPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {participatedRegistrations.map((reg) => {
                 const hasFeedback = submittedFeedbackEventIds.has(reg.eventId);
                 const hasCertificate = !!reg.certificate;
@@ -393,7 +393,7 @@ export const StudentPortalPage: React.FC = () => {
                 return (
                   <div
                     key={reg.id}
-                    className="card-hover-lift bg-[var(--surface)] rounded-[6px] p-4 border border-[var(--border)] flex flex-col justify-between space-y-3"
+                    className="card-hover-lift bg-[var(--surface)] rounded-[8px] p-5 border border-[var(--border)] flex flex-col justify-between space-y-3"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">

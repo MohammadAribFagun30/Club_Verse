@@ -38,6 +38,11 @@ export const AppContent: React.FC = () => {
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isMinimalFooterRoute = location.pathname === '/' || location.pathname === '/login' || location.pathname === '/register';
 
+  React.useEffect(() => {
+    // Ensure body scroll is never blocked when changing routes
+    document.body.style.overflow = '';
+  }, [location.pathname]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans relative selection:bg-[var(--primary)] selection:text-[var(--primary-contrast)] transition-colors duration-200">
       {!isAdminRoute && <AppBackground />}

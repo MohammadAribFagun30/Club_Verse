@@ -47,7 +47,7 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="relative min-h-[calc(100vh-3.5rem)] flex flex-col justify-center items-center px-4 py-12 bg-[var(--bg)] text-[var(--text)] overflow-hidden">
       {/* Background Architectural Dot Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#3B2418_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.06] dark:opacity-[0.08] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#1C1917_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.05] dark:opacity-[0.08] pointer-events-none" />
 
       {/* Ambient Animated Gradient Orbs */}
       <div className="absolute -top-20 -left-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-br from-[#B36836]/25 via-[#C87A3E]/15 to-transparent blur-3xl pointer-events-none animate-drift-1" />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Club, Venue, Sponsor } from '../types';
 import { apiClubs, apiVenues, apiEvents, apiSponsors } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -15,6 +16,24 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
   const { isAdmin } = useAuth();
   const { t } = useLanguage();
   const toast = useToast();
+
+  React.useEffect(() => {
+    // Lock background page scroll while propose modal is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
 
   const [clubs, setClubs] = useState<Club[]>([]);
   const [venues, setVenues] = useState<Venue[]>([]);
@@ -122,9 +141,20 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4">
-      <div className="relative bg-[var(--surface)] rounded-[6px] max-w-xl w-full border border-[var(--border)] overflow-hidden text-[var(--text)]">
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      onClick={onClose}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md cursor-pointer select-none overscroll-contain"
+      style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[var(--surface)] rounded-[10px] max-w-xl w-full border border-[var(--border)] overflow-hidden text-[var(--text)] cursor-default shadow-2xl"
+      >
         {/* Header */}
         <div className="p-5 border-b border-[var(--border)] relative bg-[var(--surface-alt)]">
           <button
@@ -412,6 +442,7 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -41,10 +41,10 @@ export const EventCard: React.FC<EventCardProps> = ({
   const effectiveStatus = (event.status === 'APPROVED' && isPast) ? 'COMPLETED' : event.status;
 
   return (
-    <div className="card-hover-lift bg-[var(--surface)] rounded-[6px] border border-[var(--border)] flex flex-col overflow-hidden">
+    <div className="card-hover-lift bg-[var(--surface)] rounded-[8px] border border-[var(--border)] flex flex-col overflow-hidden">
       {/* Header with Type and Status */}
-      <div className="p-4 pb-2.5">
-        <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="p-5 pb-3">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           <TypeBadge type={event.eventType} />
           <StatusBadge status={effectiveStatus} />
         </div>
@@ -56,18 +56,18 @@ export const EventCard: React.FC<EventCardProps> = ({
           {event.title}
         </h3>
 
-        <p className="text-xs font-medium text-[var(--primary)] mt-1">
+        <p className="text-xs font-medium text-[var(--primary)] mt-1.5">
           {event.club?.clubName || t('Campus Club')}
         </p>
 
-        <p className="text-[var(--muted)] text-xs mt-2 line-clamp-2 leading-relaxed">
+        <p className="text-[var(--muted)] text-xs mt-2.5 line-clamp-2 leading-relaxed">
           {event.description || t('No description provided.')}
         </p>
       </div>
 
       {/* Workshop Speaker Box if applicable */}
       {event.workshop && (
-        <div className="mx-4 mb-3 px-2.5 py-1.5 bg-[var(--surface-alt)] rounded-[4px] border border-[var(--border)] flex items-center gap-2 text-xs text-[var(--text)]">
+        <div className="mx-5 mb-3 px-3 py-2 bg-[var(--surface-alt)] rounded-[6px] border border-[var(--border)] flex items-center gap-2 text-xs text-[var(--text)]">
           <Mic className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" strokeWidth={1.5} />
           <div className="truncate">
             <span className="font-medium block truncate">{t('Speaker:')} {event.workshop.speakerName}</span>
@@ -79,7 +79,7 @@ export const EventCard: React.FC<EventCardProps> = ({
       )}
 
       {/* Meta info: Date & Venue */}
-      <div className="px-4 py-2.5 bg-[var(--surface-alt)] border-t border-[var(--border)] space-y-1.5 text-xs text-[var(--muted)] mt-auto font-mono">
+      <div className="px-5 py-3 bg-[var(--surface-alt)] border-t border-[var(--border)] space-y-1.5 text-xs text-[var(--muted)] mt-auto font-mono">
         <div className="flex items-center gap-2">
           <Calendar className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" strokeWidth={1.5} />
           <span className="truncate">{formattedDate} • {formattedTime}</span>
@@ -91,7 +91,7 @@ export const EventCard: React.FC<EventCardProps> = ({
       </div>
 
       {/* Footer bar with spots and actions */}
-      <div className="px-4 py-2.5 border-t border-[var(--border)] flex flex-col gap-2">
+      <div className="px-5 py-3 border-t border-[var(--border)] flex flex-col gap-2.5">
         <div className="flex items-center justify-between text-xs font-mono text-[var(--muted)]">
           <div className="flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" strokeWidth={1.5} />
@@ -107,11 +107,11 @@ export const EventCard: React.FC<EventCardProps> = ({
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--border)]/50">
+        <div className="grid grid-cols-2 gap-2.5 pt-1.5 border-t border-[var(--border)]/50">
           <button
             type="button"
             onClick={() => onSelect(event)}
-            className="btn-secondary text-xs py-1.5 px-2 w-full text-center truncate rounded-[4px]"
+            className="btn-secondary text-xs py-2 px-3 w-full text-center truncate rounded-[6px]"
           >
             {t('Details')}
           </button>
@@ -120,13 +120,13 @@ export const EventCard: React.FC<EventCardProps> = ({
             <button
               type="button"
               disabled
-              className="text-xs py-1.5 px-2 w-full text-center truncate rounded-[4px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none"
+              className="text-xs py-2 px-3 w-full text-center truncate rounded-[6px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none"
             >
               {t('Closed')}
             </button>
           ) : isRegistered ? (
             <div
-              className="btn-registered-badge text-xs py-1.5 px-2 w-full text-center truncate rounded-[4px] font-medium font-mono shadow-xs flex items-center justify-center gap-1 cursor-default select-none"
+              className="btn-registered-badge text-xs py-2 px-3 w-full text-center truncate rounded-[6px] font-medium font-mono shadow-xs flex items-center justify-center gap-1 cursor-default select-none"
               title={t('Registered')}
             >
               <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} />
@@ -137,7 +137,7 @@ export const EventCard: React.FC<EventCardProps> = ({
               type="button"
               disabled={event.status !== 'APPROVED'}
               onClick={() => onRegister(event)}
-              className="btn-primary btn-register-card text-xs py-1.5 px-2 w-full text-center truncate rounded-[4px] font-medium"
+              className="btn-primary btn-register-card text-xs py-2 px-3 w-full text-center truncate rounded-[6px] font-medium"
             >
               {t('Register')}
             </button>

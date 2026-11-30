@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Registration } from '../types';
 import { StatusBadge } from './Badge';
 import { X, Calendar, MapPin, Printer, QrCode, Bookmark } from 'lucide-react';
@@ -9,7 +10,26 @@ interface TicketPassModalProps {
 }
 
 export const TicketPassModal: React.FC<TicketPassModalProps> = ({ registration, onClose }) => {
-  if (!registration) return null;
+  React.useEffect(() => {
+    if (!registration) return;
+    // Lock background page scroll while pass modal is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [registration, onClose]);
+
+  if (!registration || typeof document === 'undefined') return null;
 
   const event = registration.event;
   const startDate = event ? new Date(event.startTime) : new Date();
@@ -18,9 +38,18 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({ registration, 
     window.print();
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4">
-      <div className="relative bg-[var(--surface)] rounded-[6px] max-w-sm w-full border border-[var(--border)] overflow-hidden text-[var(--text)]">
+  return createPortal(
+    <div
+      onClick={onClose}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md cursor-pointer select-none overscroll-contain"
+      style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[var(--surface)] rounded-[10px] max-w-sm w-full max-h-[92vh] overflow-y-auto overscroll-contain border border-[var(--border)] text-[var(--text)] cursor-default shadow-2xl"
+      >
         {/* Close Button */}
         <button
           type="button"
@@ -120,6 +149,7 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({ registration, 
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

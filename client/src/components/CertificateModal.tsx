@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Certificate } from '../types';
 import { X, Award, Printer, ShieldCheck } from 'lucide-react';
 
@@ -9,16 +10,25 @@ interface CertificateModalProps {
 
 export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate, onClose }) => {
   React.useEffect(() => {
+    if (!certificate) return;
+    // Lock background page scroll while certificate modal is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
 
-  if (!certificate) return null;
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [certificate, onClose]);
+
+  if (!certificate || typeof document === 'undefined') return null;
 
   const eventTitle = certificate.registration?.event?.title || 'Technical Workshop';
   const studentName = certificate.registration?.user?.fullName || 'Alice Rahman';
@@ -30,14 +40,17 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
     year: 'numeric',
   });
 
-  return (
+  return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4 cursor-pointer"
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md cursor-pointer select-none overscroll-contain"
+      style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative bg-[var(--surface)] rounded-[6px] max-w-xl w-full border border-[var(--border)] overflow-hidden text-[var(--text)] cursor-default"
+        className="relative bg-[var(--surface)] rounded-[10px] max-w-xl w-full max-h-[92vh] overflow-y-auto overscroll-contain border border-[var(--border)] text-[var(--text)] cursor-default shadow-2xl"
       >
         <button
           type="button"
@@ -121,6 +134,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
