@@ -43,11 +43,13 @@ export const RegisterPage: React.FC = () => {
   return (
     <div className="relative min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-12 bg-[var(--bg)] text-[var(--text)] overflow-hidden">
       {/* Background Architectural Dot Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#1C1917_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.05] dark:opacity-[0.08] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#222222_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.035] dark:opacity-[0.08] pointer-events-none" />
 
-      {/* Ambient Animated Gradient Orbs */}
-      <div className="absolute -top-20 -left-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-br from-[#B36836]/25 via-[#C87A3E]/15 to-transparent blur-3xl pointer-events-none animate-drift-1" />
-      <div className="absolute -bottom-24 -right-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tl from-[#2E6B4D]/25 via-[#428E67]/15 to-transparent blur-3xl pointer-events-none animate-drift-2" />
+      {/* Ambient Animated Gradient Orbs (Dark Mode Exclusive) */}
+      <div className="hidden dark:block">
+        <div className="absolute -top-20 -left-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-br from-[#B36836]/25 via-[#C87A3E]/15 to-transparent blur-3xl pointer-events-none animate-drift-1" />
+        <div className="absolute -bottom-24 -right-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tl from-[#2E6B4D]/25 via-[#428E67]/15 to-transparent blur-3xl pointer-events-none animate-drift-2" />
+      </div>
 
       <div className="relative w-full max-w-[420px]">
         {/* Glass Card */}
@@ -75,7 +77,7 @@ export const RegisterPage: React.FC = () => {
                   placeholder="e.g. C221001 or CSE-2201"
                   value={form.studentId}
                   onChange={(e) => setForm({ ...form, studentId: e.target.value })}
-                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 />
               </div>
             </div>
@@ -92,7 +94,7 @@ export const RegisterPage: React.FC = () => {
                   placeholder="e.g. Alice Rahman"
                   value={form.fullName}
                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 />
               </div>
             </div>
@@ -109,7 +111,7 @@ export const RegisterPage: React.FC = () => {
                   placeholder="student@iiuc.ac.bd"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 />
               </div>
             </div>
@@ -123,7 +125,7 @@ export const RegisterPage: React.FC = () => {
                 <select
                   value={form.departmentId}
                   onChange={(e) => setForm({ ...form, departmentId: e.target.value })}
-                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 >
                   <option value="">{t('Select Department (Optional)')}</option>
                   {departments.map((dept) => (
@@ -147,7 +149,7 @@ export const RegisterPage: React.FC = () => {
                   placeholder="Min 6 characters"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 />
               </div>
             </div>

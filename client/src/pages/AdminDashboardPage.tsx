@@ -28,6 +28,7 @@ import { StatusBadge, TypeBadge } from '../components/Badge';
 import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { ProposeEventModal } from '../components/ProposeEventModal';
+import { EditEventModal } from '../components/EditEventModal';
 import { AdminBackground } from '../components/AdminBackground';
 import {
   LayoutGrid,
@@ -60,6 +61,7 @@ import {
 type AdminTab =
   | 'DASHBOARD'
   | 'EVENTS_WORKSHOPS'
+  | 'COMPLETED_EVENTS'
   | 'CLUBS_RANKINGS'
   | 'SPONSORSHIP'
   | 'PROFILE';
@@ -87,6 +89,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   // Modals
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
   const [proposeModalOpen, setProposeModalOpen] = useState<boolean>(false);
 
   // Events & Workshops Advanced Search/Filter Toolbar
@@ -217,13 +220,29 @@ export const AdminDashboardPage: React.FC = () => {
       return false;
     }
 
-    // Status filter
+    // Exclude completed events from EVENTS_WORKSHOPS (they have their own section/tab)
+    const now = new Date();
+    const eventEnd = new Date(ev.endTime || ev.startTime);
+    const isPast = eventEnd.getTime() <= now.getTime();
+    const isCompleted = ev.status === 'COMPLETED' || isPast;
+    if (isCompleted) {
+      return false;
+    }
+
+    // Status filter (Approved vs Pending)
     if (selectedStatus !== 'ALL' && ev.status !== selectedStatus) {
       return false;
     }
 
     return true;
   });
+
+  const now = new Date();
+  const completedEvents = events.filter((ev) => {
+    const eventEnd = new Date(ev.endTime || ev.startTime);
+    const isPast = eventEnd.getTime() <= now.getTime();
+    return ev.status === 'COMPLETED' || isPast;
+  }).sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime());
 
   const sortedEvents = [...filteredEvents].sort((a, b) => {
     if (eventSortBy === 'RECENT') {
@@ -246,6 +265,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   const isWorkspaceTab = [
     'EVENTS_WORKSHOPS',
+    'COMPLETED_EVENTS',
     'CLUBS_RANKINGS',
     'SPONSORSHIP'
   ].includes(activeTab);
@@ -255,6 +275,7 @@ export const AdminDashboardPage: React.FC = () => {
       case 'DASHBOARD':
         return t('Dashboard');
       case 'EVENTS_WORKSHOPS':
+      case 'COMPLETED_EVENTS':
       case 'CLUBS_RANKINGS':
       case 'SPONSORSHIP':
         return t('Workspace');
@@ -269,6 +290,8 @@ export const AdminDashboardPage: React.FC = () => {
     switch (activeTab) {
       case 'EVENTS_WORKSHOPS':
         return t('Events & Workshops');
+      case 'COMPLETED_EVENTS':
+        return t('Completed Events');
       case 'CLUBS_RANKINGS':
         return t('Clubs & Rankings');
       case 'SPONSORSHIP':
@@ -392,6 +415,22 @@ export const AdminDashboardPage: React.FC = () => {
                           <Compass className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>{t('Events & Workshops')}</span>
                         </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab('COMPLETED_EVENTS');
+                          setSidebarOpenMobile(false);
+                        }}
+                        className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${
+                          activeTab === 'COMPLETED_EVENTS'
+                            ? 'sidebar-glass-item-active font-semibold'
+                            : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/20 dark:hover:bg-white/5 border border-transparent'
+                        }`}
+                      >
+                        <CheckCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>{t('Completed Events')}</span>
                       </button>
 
                       <button
@@ -893,7 +932,6 @@ export const AdminDashboardPage: React.FC = () => {
                       >
                         <option value="ALL">{t('All Status')}</option>
                         <option value="APPROVED">{t('Approved')}</option>
-                        <option value="COMPLETED">{t('Completed')}</option>
                         <option value="PENDING">{t('Pending')}</option>
                       </select>
                     </div>
@@ -967,9 +1005,52 @@ export const AdminDashboardPage: React.FC = () => {
                       key={event.id}
                       event={event}
                       onSelect={setSelectedEvent}
+                      onEdit={setEditingEvent}
                     />
                   ))}
                 </div>
+              </section>
+            </div>
+          )}
+
+          {/* TAB VIEW: COMPLETED EVENTS */}
+          {activeTab === 'COMPLETED_EVENTS' && (
+            <div className="space-y-4">
+              <section className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+                  <div>
+                    <h2 className="font-heading font-semibold text-lg text-[var(--text)] flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-[var(--muted)]" strokeWidth={1.5} />
+                      {t('Completed Events')}
+                    </h2>
+                    <p className="text-xs text-[var(--muted)] mt-0.5">
+                      {t('Events that have concluded')}
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-[4px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--muted)] self-start sm:self-auto">
+                    {completedEvents.length} {t('Completed')}
+                  </span>
+                </div>
+
+                {completedEvents.length === 0 ? (
+                  <div className="admin-glass-card p-10 text-center space-y-2 rounded-[6px]">
+                    <Calendar className="w-8 h-8 text-[var(--muted)] mx-auto" strokeWidth={1.5} />
+                    <h3 className="font-heading font-semibold text-base text-[var(--text)]">
+                      {t('No completed events found')}
+                    </h3>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                    {completedEvents.map((event) => (
+                      <EventCard
+                        key={event.id}
+                        event={event}
+                        onSelect={setSelectedEvent}
+                        onEdit={setEditingEvent}
+                      />
+                    ))}
+                  </div>
+                )}
               </section>
             </div>
           )}
@@ -1282,6 +1363,14 @@ export const AdminDashboardPage: React.FC = () => {
         <EventDetailModal
           event={selectedEvent}
           onClose={() => setSelectedEvent(null)}
+          onEdit={setEditingEvent}
+        />
+      )}
+      {editingEvent && (
+        <EditEventModal
+          event={editingEvent}
+          onClose={() => setEditingEvent(null)}
+          onSuccess={loadAll}
         />
       )}
       {proposeModalOpen && (

@@ -43,6 +43,18 @@ const create = async (userId: number, payload: FeedbackPayload) => {
   const feedback = await prisma.feedback.create({ data: payload });
   // Audit log records that this user submitted feedback for this event, keeping rating & comments anonymous
   await createAuditLog(userId, "FEEDBACK_SUBMITTED", "events", payload.eventId);
+
+  // Submitting feedback proves participation; update registration to ATTENDED
+  await prisma.registration.updateMany({
+    where: {
+      eventId: payload.eventId,
+      userId,
+    },
+    data: {
+      status: RegistrationStatus.ATTENDED,
+    },
+  });
+
   return feedback;
 };
 

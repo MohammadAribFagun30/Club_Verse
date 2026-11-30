@@ -34,6 +34,7 @@ export const updateEventSchema = z.object({
   eventType: z.string().trim().optional(),
   startTime: z.coerce.date().optional(),
   endTime: z.coerce.date().optional(),
+  workshop: workshopDetails.optional(),
 });
 
 export const updateEventStatusSchema = z.object({

@@ -7,7 +7,6 @@ import { NotificationItem } from '../types';
 import { ThemeLanguageToggle } from './ThemeLanguageToggle';
 import {
   Compass,
-  Trophy,
   Ticket,
   ShieldCheck,
   Award,
@@ -58,7 +57,6 @@ export const Navbar: React.FC = () => {
     ? []
     : [
         { to: '/events', label: t('Events & Workshops'), icon: Compass },
-        { to: '/clubs', label: t('Clubs & Rankings'), icon: Trophy },
         ...(!isAdmin ? [{ to: '/verify', label: t('Verify Certificate'), icon: Award }] : []),
         ...(isAuthenticated && !isAdmin ? [{ to: '/my-activity', label: t('My Activity'), icon: Ticket }] : []),
         ...(isAdmin ? [{ to: '/admin', label: t('Admin Hub'), icon: ShieldCheck, highlight: true }] : []),

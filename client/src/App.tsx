@@ -7,6 +7,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AppBackground } from './components/AppBackground';
+import { ScrollToTop } from './components/ScrollToTop';
 
 // Pages
 import { WelcomePage } from './pages/WelcomePage';
@@ -84,6 +85,7 @@ export const AppContent: React.FC = () => {
         </Routes>
       </main>
       {!isAdminRoute && !isMinimalFooterRoute && <Footer />}
+      <ScrollToTop />
     </div>
   );
 };

@@ -47,12 +47,14 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="relative min-h-[calc(100vh-3.5rem)] flex flex-col justify-center items-center px-4 py-12 bg-[var(--bg)] text-[var(--text)] overflow-hidden">
       {/* Background Architectural Dot Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#1C1917_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.05] dark:opacity-[0.08] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#222222_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#ECE8DC_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-[0.035] dark:opacity-[0.08] pointer-events-none" />
 
-      {/* Ambient Animated Gradient Orbs */}
-      <div className="absolute -top-20 -left-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-br from-[#B36836]/25 via-[#C87A3E]/15 to-transparent blur-3xl pointer-events-none animate-drift-1" />
-      <div className="absolute -bottom-24 -right-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tl from-[#2E6B4D]/25 via-[#428E67]/15 to-transparent blur-3xl pointer-events-none animate-drift-2" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-r from-[#D4A24C]/15 to-[#B36836]/10 blur-2xl pointer-events-none animate-pulse-subtle" />
+      {/* Ambient Animated Gradient Orbs (Dark Mode Exclusive) */}
+      <div className="hidden dark:block">
+        <div className="absolute -top-20 -left-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-br from-[#B36836]/25 via-[#C87A3E]/15 to-transparent blur-3xl pointer-events-none animate-drift-1" />
+        <div className="absolute -bottom-24 -right-16 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tl from-[#2E6B4D]/25 via-[#428E67]/15 to-transparent blur-3xl pointer-events-none animate-drift-2" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-r from-[#D4A24C]/15 to-[#B36836]/10 blur-2xl pointer-events-none animate-pulse-subtle" />
+      </div>
 
       {/* Main Login Wrapper */}
       <div className="relative w-full max-w-[390px]">
@@ -90,7 +92,7 @@ export const LoginPage: React.FC = () => {
                 placeholder="student@test.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                className="w-full px-3 py-2 text-xs text-[var(--text)] bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
               />
             </div>
 
@@ -115,7 +117,7 @@ export const LoginPage: React.FC = () => {
                   placeholder={t('Enter your password')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-3 pr-8 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[#DBCDBA]/80 dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
+                  className="w-full pl-3 pr-8 py-2 text-xs text-[var(--text)] font-mono bg-white/70 dark:bg-black/30 border border-[var(--border)] dark:border-white/15 rounded-[4px] backdrop-blur-sm focus:bg-white dark:focus:bg-black/50 transition-all"
                 />
                 <button
                   type="button"

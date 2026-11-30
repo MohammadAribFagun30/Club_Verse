@@ -6,6 +6,7 @@ import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { ProposeEventModal } from '../components/ProposeEventModal';
 import { TicketPassModal } from '../components/TicketPassModal';
+import { EditEventModal } from '../components/EditEventModal';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import {
@@ -29,6 +30,7 @@ export const HomePage: React.FC = () => {
   const [registeredEventIds, setRegisteredEventIds] = useState<Set<number>>(new Set());
 
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
   const [proposeModalOpen, setProposeModalOpen] = useState(false);
   const [ticketModalData, setTicketModalData] = useState<any | null>(null);
 
@@ -167,6 +169,7 @@ export const HomePage: React.FC = () => {
               isRegistered={registeredEventIds.has(event.id)}
               onSelect={setSelectedEvent}
               onRegister={isAdmin ? undefined : handleRegister}
+              onEdit={isAdmin ? setEditingEvent : undefined}
             />
           ))}
         </div>
@@ -287,6 +290,15 @@ export const HomePage: React.FC = () => {
           isRegistered={registeredEventIds.has(selectedEvent.id)}
           onClose={() => setSelectedEvent(null)}
           onRegister={isAdmin ? undefined : handleRegister}
+          onEdit={isAdmin ? setEditingEvent : undefined}
+        />
+      )}
+
+      {editingEvent && (
+        <EditEventModal
+          event={editingEvent}
+          onClose={() => setEditingEvent(null)}
+          onSuccess={loadData}
         />
       )}
 

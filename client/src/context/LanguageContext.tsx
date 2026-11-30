@@ -54,6 +54,15 @@ const bnTranslations: Record<string, string> = {
   'Approved': 'অনুমোদিত',
   'Rejected': 'বাতিলকৃত',
   'Completed': 'সম্পন্ন',
+  'Upcoming & Ongoing': 'চলমান ও আসন্ন',
+  'Active & Upcoming': 'চলমান ও আসন্ন',
+  'All Events': 'সকল ইভেন্ট',
+  'Event History': 'ইভেন্ট হিস্ট্রি',
+  'Upcoming & Ongoing Events': 'চলমান ও আসন্ন ইভেন্টসমূহ',
+  'Completed Events': 'সমাপ্ত ইভেন্টসমূহ',
+  'Finished Events': 'সমাপ্ত ইভেন্টসমূহ',
+  'Events that have concluded': 'যেসব ইভেন্ট ইতিপূর্বে সমাপ্ত হয়েছে',
+  'Past campus events and workshops': 'পূর্ববর্তী ক্যাম্পাস ইভেন্ট ও ওয়ার্কশপের ইতিহাস',
   'Refresh': 'রিফ্রেশ',
 
   // Admin Dashboard Overview & Headers

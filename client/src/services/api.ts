@@ -143,6 +143,13 @@ export const apiEvents = {
     });
   },
 
+  update: async (id: number, eventData: Partial<EventItem> & { workshop?: any }) => {
+    return await request<EventItem>(`/events/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(eventData),
+    });
+  },
+
   updateStatus: async (id: number, status: string) => {
     return await request<EventItem>(`/events/${id}/status`, {
       method: 'PATCH',

@@ -28,7 +28,7 @@ type CreateEventPayload = {
   sponsorship?: { sponsorId: number; amountFunded: number; sponsorshipTier?: string };
 };
 
-type UpdateEventPayload = Partial<Omit<CreateEventPayload, "workshop" | "venueId">> & { venueId?: number | null };
+type UpdateEventPayload = Partial<Omit<CreateEventPayload, "venueId">> & { venueId?: number | null };
 
 type CurrentUser = { id: number; role: Role };
 
@@ -133,11 +133,32 @@ const assertOwnerOrAdmin = async (user: CurrentUser, eventId: number) => {
 
 const update = async (user: CurrentUser, id: number, data: UpdateEventPayload) => {
   const existing = await assertOwnerOrAdmin(user, id);
-  const start = data.startTime ?? existing.startTime;
-  const end = data.endTime ?? existing.endTime;
+  const { workshop, ...eventData } = data;
+  const start = eventData.startTime ?? existing.startTime;
+  const end = eventData.endTime ?? existing.endTime;
   if (end <= start) throw new AppError("endTime must be after startTime", httpStatus.BAD_REQUEST);
 
-  const event = await prisma.event.update({ where: { id }, data });
+  const event = await prisma.event.update({
+    where: { id },
+    data: {
+      ...eventData,
+      ...(workshop && workshop.speakerName
+        ? {
+            workshop: {
+              upsert: {
+                create: workshop,
+                update: workshop,
+              },
+            },
+          }
+        : {}),
+    },
+    include: {
+      club: true,
+      venue: true,
+      workshop: true,
+    },
+  });
   await createAuditLog(user.id, "EVENT_UPDATED", "events", id);
   return event;
 };

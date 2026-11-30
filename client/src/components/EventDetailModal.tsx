@@ -12,13 +12,15 @@ import {
   Mic,
   Ticket,
   Star,
-  Check
+  Check,
+  Edit3
 } from 'lucide-react';
 
 interface EventDetailModalProps {
   event: EventItem | null;
   onClose: () => void;
   onRegister?: (event: EventItem) => void;
+  onEdit?: (event: EventItem) => void;
   isRegistered?: boolean;
 }
 
@@ -26,6 +28,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   event,
   onClose,
   onRegister,
+  onEdit,
   isRegistered = false,
 }) => {
   const { isAdmin } = useAuth();
@@ -194,7 +197,18 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
             {t('Close')}
           </button>
 
-          {isCompleted ? (
+          {isAdmin && onEdit ? (
+            <button
+              onClick={() => {
+                onClose();
+                onEdit(event);
+              }}
+              className="btn-primary flex items-center gap-1.5 text-xs py-2 px-3.5"
+            >
+              <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
+              <span>{t('Edit Event', 'Edit Event')}</span>
+            </button>
+          ) : isCompleted ? (
             <span className="px-3.5 py-1.5 rounded-[4px] bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] text-xs font-mono font-medium select-none">
               {t('Closed')}
             </span>
