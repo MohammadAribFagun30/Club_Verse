@@ -162,6 +162,14 @@ const bnTranslations: Record<string, string> = {
   'Google': 'গুগল',
   "Don't have an account?": 'কোনো অ্যাকাউন্ট নেই?',
   'Quick Test Accounts': 'কুইক টেস্ট অ্যাকাউন্টসমূহ',
+  'Pull down for light': 'আলো জ্বালাতে সুতা টানুন',
+  'Pull cord to sign in': 'লগইন করতে সুতা নিচে টানুন',
+  'Welcome back.': 'স্বাগতম।',
+  'Pull up a chair.': 'লগইন করতে আসুন।',
+  'Studio Access': 'পোর্টাল অ্যাক্সেস',
+  'Student Enrollment': 'স্টুডেন্ট এনরোলমেন্ট',
+  'Create profile.': 'প্রোফাইল তৈরি করুন।',
+  'Take your seat.': 'পাস ও সার্টিফিকেটের জন্য নিবন্ধন করুন।',
 
   // Register Page
   'Student Sign Up': 'স্টুডেন্ট সাইন আপ',

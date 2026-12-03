@@ -543,7 +543,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#1D1C17]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
                     {t('Dashboard')}
                   </span>
                 </div>
@@ -565,7 +565,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <Folder className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#1D1C17]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
                     {t('Workspace')}
                   </span>
                 </div>
@@ -585,7 +585,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <UserIcon className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#1D1C17]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
                     {t('Profile')}
                   </span>
                 </div>
@@ -617,19 +617,13 @@ export const AdminDashboardPage: React.FC = () => {
         }`}
       >
         {/* TOP BAR - Frosted Glass */}
-        <header className="sticky top-0 z-30 h-14 backdrop-blur-2xl bg-white/65 dark:bg-[#1D1C17]/75 border-b border-white/60 dark:border-white/10 flex items-center justify-between gap-4 px-4 sm:px-6">
+        <header className="sticky top-0 z-30 h-14 backdrop-blur-xl bg-white/65 dark:bg-white/[0.04] border-b border-white/60 dark:border-white/15 flex items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
-            {/* Toggle Sidebar Button */}
+            {/* Toggle Sidebar Button (Mobile drawer only) */}
             <button
               type="button"
-              onClick={() => {
-                if (window.innerWidth < 1024) {
-                  setSidebarOpenMobile(!sidebarOpenMobile);
-                } else {
-                  setSidebarOpen(!sidebarOpen);
-                }
-              }}
-              className="w-8 h-8 rounded-[8px] border border-white/70 dark:border-white/10 bg-white/70 dark:bg-white/10 hover:bg-white text-[var(--muted)] hover:text-[var(--text)] flex items-center justify-center transition-all cursor-pointer shrink-0 shadow-xs"
+              onClick={() => setSidebarOpenMobile(!sidebarOpenMobile)}
+              className="lg:hidden w-8 h-8 rounded-[8px] border border-white/70 dark:border-white/10 bg-white/70 dark:bg-white/10 hover:bg-white text-[var(--muted)] hover:text-[var(--text)] flex items-center justify-center transition-all cursor-pointer shrink-0 shadow-xs"
               title="Toggle sidebar"
             >
               <Menu className="w-4 h-4" strokeWidth={1.5} />

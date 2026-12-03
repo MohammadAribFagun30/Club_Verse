@@ -64,7 +64,7 @@ export const ClubsPage: React.FC = () => {
             onClick={() => setActiveTab('RANKINGS')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${
               activeTab === 'RANKINGS'
-                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] dark:bg-[#B36836] dark:text-white dark:border-[#C87A3E] font-medium'
+                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -76,7 +76,7 @@ export const ClubsPage: React.FC = () => {
             onClick={() => setActiveTab('DIRECTORY')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${
               activeTab === 'DIRECTORY'
-                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] dark:bg-[#B36836] dark:text-white dark:border-[#C87A3E] font-medium'
+                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >

@@ -29,27 +29,27 @@
 }
 
 html.dark, [data-theme="dark"] {
-  /* DARK THEME */
-  --bg: #14130F;
-  --surface: #1D1C17;
-  --surface-alt: #26241E;
-  --border: #33312A;
-  --text: #ECE8DC;
-  --muted: #9A9585;
-  --primary: #C47842;
-  --primary-hover: #D6874E;
-  --primary-contrast: #FFFFFF;
-  --highlight: #D4A24C;
+  /* DARK THEME (Refined Neutral Charcoal / Editorial Studio Aesthetic) */
+  --bg: #09090B;
+  --surface: #111216;
+  --surface-alt: #181A20;
+  --border: #242731;
+  --text: #F4F4F5;
+  --muted: #9CA3AF;
+  --primary: #F4F4F5;
+  --primary-hover: #FFFFFF;
+  --primary-contrast: #09090B;
+  --highlight: #E4E4E7;
 
-  /* STATUS COLORS (Dark) */
-  --status-approved-text: #7CC09E;
-  --status-approved-bg: #1C2E25;
-  --status-pending-text: #D9AE5B;
-  --status-pending-bg: #33291A;
-  --status-rejected-text: #E08A7C;
-  --status-rejected-bg: #371E1A;
-  --status-attended-text: #86A9D1;
-  --status-attended-bg: #1A2433;
+  /* STATUS COLORS (Dark - Subtle, natural, high legibility) */
+  --status-approved-text: #4ADE80;
+  --status-approved-bg: rgba(34, 197, 94, 0.12);
+  --status-pending-text: #FBBF24;
+  --status-pending-bg: rgba(245, 158, 11, 0.12);
+  --status-rejected-text: #F87171;
+  --status-rejected-bg: rgba(239, 68, 68, 0.12);
+  --status-attended-text: #60A5FA;
+  --status-attended-bg: rgba(59, 130, 246, 0.14);
 
   color-scheme: dark;
 }
@@ -194,35 +194,35 @@ html.dark, [data-theme="dark"] {
 }
 html.dark .btn-primary:hover,
 [data-theme="dark"] .btn-primary:hover {
-  transform: translateY(-2px) !important;
-  background-color: #D6874E !important;
-  box-shadow: 0 8px 26px -2px rgba(215, 120, 50, 0.70), 0 3px 10px -1px rgba(215, 120, 50, 0.45) !important;
-  border-color: rgba(230, 138, 70, 0.90) !important;
+  transform: translateY(-1px) !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.55) !important;
+  border-color: #FFFFFF !important;
 }
 .btn-primary:active {
   transform: translateY(0) !important;
   box-shadow: none !important;
 }
 
-/* Dedicated Event Card Register Button (Warm Terracotta in Dark Mode) */
+/* Dedicated Event Card Register Button */
 .btn-register-card {
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, background-color 150ms ease, border-color 150ms ease !important;
 }
 
 html.dark .btn-register-card,
 [data-theme="dark"] .btn-register-card {
-  background-color: #B36836 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #C87A3E !important;
-  box-shadow: 0 4px 14px -2px rgba(179, 104, 54, 0.40) !important;
+  background-color: #F4F4F5 !important;
+  color: #09090B !important;
+  border: 1px solid #F4F4F5 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
 }
 
 html.dark .btn-register-card:hover,
 [data-theme="dark"] .btn-register-card:hover {
-  background-color: #C87A3E !important;
-  border-color: #DDA066 !important;
-  box-shadow: 0 8px 24px -2px rgba(179, 104, 54, 0.65), 0 3px 10px -1px rgba(179, 104, 54, 0.35) !important;
-  transform: translateY(-2px) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.55) !important;
+  transform: translateY(-1px) !important;
 }
 
 html.dark .btn-register-card:active,
@@ -231,7 +231,7 @@ html.dark .btn-register-card:active,
   box-shadow: none !important;
 }
 
-/* Dedicated Event Card Registered Badge (Forest Green) */
+/* Dedicated Event Card Registered Badge (Subtle Emerald) */
 .btn-registered-badge {
   background-color: #2E6B4D !important;
   color: #FFFFFF !important;
@@ -240,31 +240,31 @@ html.dark .btn-register-card:active,
 
 html.dark .btn-registered-badge,
 [data-theme="dark"] .btn-registered-badge {
-  background-color: #1F6E4A !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(46, 167, 109, 0.55) !important;
-  box-shadow: 0 4px 14px -2px rgba(31, 110, 74, 0.45) !important;
+  background-color: rgba(34, 197, 94, 0.16) !important;
+  color: #4ADE80 !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+  box-shadow: none !important;
 }
 
-/* Dedicated Login CTA Button (Professional Royal Blue in Dark Mode) */
+/* Dedicated Login CTA Button */
 .btn-login-submit {
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, background-color 150ms ease, border-color 150ms ease !important;
 }
 
 html.dark .btn-login-submit,
 [data-theme="dark"] .btn-login-submit {
-  background-color: #2563EB !important;
-  color: #FFFFFF !important;
-  border: 1px solid #3B82F6 !important;
-  box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.45) !important;
+  background-color: #F4F4F5 !important;
+  color: #09090B !important;
+  border: 1px solid #F4F4F5 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
 }
 
 html.dark .btn-login-submit:hover,
 [data-theme="dark"] .btn-login-submit:hover {
-  background-color: #1D4ED8 !important;
-  border-color: #60A5FA !important;
-  box-shadow: 0 8px 26px -2px rgba(37, 99, 235, 0.70), 0 3px 12px -1px rgba(37, 99, 235, 0.40) !important;
-  transform: translateY(-2px) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 6px 18px -2px rgba(0, 0, 0, 0.55) !important;
+  transform: translateY(-1px) !important;
 }
 
 html.dark .btn-login-submit:active,
@@ -273,26 +273,26 @@ html.dark .btn-login-submit:active,
   box-shadow: none !important;
 }
 
-/* Dedicated Feedback Button (Star Amber/Gold in Dark Mode) */
+/* Dedicated Feedback Button */
 .btn-feedback-star {
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, background-color 150ms ease, border-color 150ms ease !important;
 }
 
 html.dark .btn-feedback-star,
 [data-theme="dark"] .btn-feedback-star {
-  background-color: #D4A24C !important;
-  color: #14130F !important;
-  border: 1px solid #E5B55E !important;
-  box-shadow: 0 4px 14px -2px rgba(212, 162, 76, 0.40) !important;
+  background-color: #F4F4F5 !important;
+  color: #09090B !important;
+  border: 1px solid #F4F4F5 !important;
+  box-shadow: none !important;
   font-weight: 600 !important;
 }
 
 html.dark .btn-feedback-star:hover,
 [data-theme="dark"] .btn-feedback-star:hover {
-  background-color: #E5B55E !important;
-  border-color: #F3C978 !important;
-  box-shadow: 0 8px 22px -2px rgba(212, 162, 76, 0.60) !important;
-  transform: translateY(-2px) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-1px) !important;
 }
 
 html.dark .btn-feedback-star:active,
@@ -301,25 +301,25 @@ html.dark .btn-feedback-star:active,
   box-shadow: none !important;
 }
 
-/* Dedicated Certificate Verify Button (Security Blue in Dark Mode) */
+/* Dedicated Certificate Verify Button */
 .btn-verify-badge {
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, background-color 150ms ease, border-color 150ms ease !important;
 }
 
 html.dark .btn-verify-badge,
 [data-theme="dark"] .btn-verify-badge {
-  background-color: #2563EB !important;
-  color: #FFFFFF !important;
-  border: 1px solid #3B82F6 !important;
-  box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.45) !important;
+  background-color: #F4F4F5 !important;
+  color: #09090B !important;
+  border: 1px solid #F4F4F5 !important;
+  box-shadow: none !important;
 }
 
 html.dark .btn-verify-badge:hover,
 [data-theme="dark"] .btn-verify-badge:hover {
-  background-color: #1D4ED8 !important;
-  border-color: #60A5FA !important;
-  box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.65) !important;
-  transform: translateY(-2px) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-1px) !important;
 }
 
 html.dark .btn-verify-badge:active,
@@ -328,25 +328,25 @@ html.dark .btn-verify-badge:active,
   box-shadow: none !important;
 }
 
-/* Dedicated Ticket Pass Print Button (Royal Blue / Document Action in Dark Mode) */
+/* Dedicated Ticket Pass Print Button */
 .btn-print-pass {
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, background-color 150ms ease, border-color 150ms ease !important;
 }
 
 html.dark .btn-print-pass,
 [data-theme="dark"] .btn-print-pass {
-  background-color: #2563EB !important;
-  color: #FFFFFF !important;
-  border: 1px solid #3B82F6 !important;
-  box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.45) !important;
+  background-color: #F4F4F5 !important;
+  color: #09090B !important;
+  border: 1px solid #F4F4F5 !important;
+  box-shadow: none !important;
 }
 
 html.dark .btn-print-pass:hover,
 [data-theme="dark"] .btn-print-pass:hover {
-  background-color: #1D4ED8 !important;
-  border-color: #60A5FA !important;
-  box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.65) !important;
-  transform: translateY(-2px) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-1px) !important;
 }
 
 html.dark .btn-print-pass:active,
@@ -355,17 +355,17 @@ html.dark .btn-print-pass:active,
   box-shadow: none !important;
 }
 
-/* Atmospheric Frosted Glass Surfaces in Dark Mode to absorb ambient background lights */
+/* Clean Elevated Charcoal Surfaces in Dark Mode */
 html.dark [class*="bg-[var(--surface)]"],
 [data-theme="dark"] [class*="bg-[var(--surface)]"] {
-  background-color: rgba(29, 28, 23, 0.88) !important;
+  background-color: rgba(17, 18, 22, 0.92) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
 }
 
 html.dark [class*="bg-[var(--surface-alt)]"],
 [data-theme="dark"] [class*="bg-[var(--surface-alt)]"] {
-  background-color: rgba(38, 36, 30, 0.80) !important;
+  background-color: rgba(24, 26, 32, 0.88) !important;
 }
 
 
@@ -397,15 +397,15 @@ html:not(.dark) .btn-secondary:hover,
 }
 html.dark .btn-secondary:hover,
 [data-theme="dark"] .btn-secondary:hover {
-  box-shadow: 0 6px 20px -2px rgba(50, 120, 240, 0.50), 0 2px 8px -1px rgba(50, 120, 240, 0.30) !important;
-  border-color: rgba(65, 140, 255, 0.55) !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 /* Card interactive hover lift & smooth elevation */
 .card-hover-lift,
 .card-blue-shadow,
 .card-blue-shadow-static {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 180ms ease, background-color 150ms ease !important;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 180ms ease, background-color 150ms ease !important;
   will-change: transform;
 }
 
@@ -422,33 +422,49 @@ html:not(.dark) .card-blue-shadow-static,
 html:not(.dark) .card-hover-lift:hover,
 [data-theme="light"] .card-hover-lift:hover,
 html:not(.dark) .card-blue-shadow:hover,
-[data-theme="light"] .card-blue-shadow:hover,
-html:not(.dark) .card-blue-shadow-static:hover,
-[data-theme="light"] .card-blue-shadow-static:hover {
-  transform: translateY(-3px) !important;
+[data-theme="light"] .card-blue-shadow:hover {
+  transform: translateY(-7px) !important;
   border-color: #999999 !important;
-  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.10), 0 4px 10px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Dark mode: Soft shadow normally, deep rich blue on hover */
+html:not(.dark) .card-blue-shadow-static:hover,
+[data-theme="light"] .card-blue-shadow-static:hover {
+  transform: none !important;
+  border-color: #999999 !important;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Dark mode: Soft whitish ambient shadow on ALL boxes/cards */
+html.dark div[class*="bg-[var(--surface)]"][class*="border"][class*="rounded"],
+[data-theme="dark"] div[class*="bg-[var(--surface)]"][class*="border"][class*="rounded"],
+html.dark section[class*="bg-[var(--surface)]"][class*="border"][class*="rounded"],
+[data-theme="dark"] section[class*="bg-[var(--surface)]"][class*="border"][class*="rounded"],
+html.dark .admin-glass-card,
+[data-theme="dark"] .admin-glass-card,
 html.dark .card-hover-lift,
 [data-theme="dark"] .card-hover-lift,
 html.dark .card-blue-shadow,
 [data-theme="dark"] .card-blue-shadow,
 html.dark .card-blue-shadow-static,
 [data-theme="dark"] .card-blue-shadow-static {
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.7), 0 4px 14px -2px rgba(45, 115, 235, 0.22), 0 0 1px 1px rgba(45, 115, 235, 0.14) !important;
+  box-shadow: 0 4px 20px -2px rgba(255, 255, 255, 0.10), 0 1px 8px -1px rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
 }
 
 html.dark .card-hover-lift:hover,
 [data-theme="dark"] .card-hover-lift:hover,
 html.dark .card-blue-shadow:hover,
-[data-theme="dark"] .card-blue-shadow:hover,
+[data-theme="dark"] .card-blue-shadow:hover {
+  transform: translateY(-7px) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 14px 32px -4px rgba(255, 255, 255, 0.18), 0 4px 14px -2px rgba(255, 255, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
 html.dark .card-blue-shadow-static:hover,
 [data-theme="dark"] .card-blue-shadow-static:hover {
   transform: none !important;
-  border-color: rgba(65, 140, 255, 0.55) !important;
-  box-shadow: 0 16px 42px -4px rgba(0, 0, 0, 0.95), 0 8px 28px -2px rgba(65, 140, 255, 0.58), 0 0 1px 1px rgba(65, 140, 255, 0.38) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 6px 24px -2px rgba(255, 255, 255, 0.13), 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
 }
 
 /* Interactive Approve & Reject buttons with hover lift & shadow */
@@ -520,11 +536,11 @@ html.dark .btn-reject-hover:hover,
 
 html.dark .sidebar-glass,
 [data-theme="dark"] .sidebar-glass {
-  background: rgba(20, 19, 15, 0.45) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05), 4px 0 24px rgba(0, 0, 0, 0.4) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 20, 28, 0.14) 50%, rgba(255, 255, 255, 0.04) 100%) !important;
+  backdrop-filter: blur(18px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12), 8px 0 32px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* Glass Active Nav Item */
@@ -539,11 +555,11 @@ html.dark .sidebar-glass,
 
 html.dark .sidebar-glass-item-active,
 [data-theme="dark"] .sidebar-glass-item-active {
-  background: rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
   color: var(--primary) !important;
 }
 
@@ -558,11 +574,11 @@ html.dark .sidebar-glass-item-active,
 
 html.dark .sidebar-glass-card,
 [data-theme="dark"] .sidebar-glass-card {
-  background: rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
 }
 
 /* ==========================================================================
@@ -580,13 +596,12 @@ html.dark .sidebar-glass-card,
 
 html.dark .login-glass-card,
 [data-theme="dark"] .login-glass-card {
-  background: rgba(29, 28, 23, 0.62) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.60),
-              0 0 0 1px rgba(255, 255, 255, 0.06),
-              inset 0 1px 2px 0 rgba(255, 255, 255, 0.18) !important;
+  background: rgba(17, 18, 22, 0.85) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.65),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 .login-glass-chip {
@@ -600,12 +615,12 @@ html.dark .login-glass-card,
 
 html.dark .login-glass-chip,
 [data-theme="dark"] .login-glass-chip {
-  background: rgba(29, 28, 23, 0.60) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(17, 18, 22, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
   box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.45),
-              inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+              inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Ambient Floating & Drifting Keyframes */
@@ -716,10 +731,10 @@ html.dark .login-glass-chip,
 
 html.dark .admin-glass-card,
 [data-theme="dark"] .admin-glass-card {
-  background-color: rgba(20, 19, 15, 0.70) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background-color: rgba(17, 18, 22, 0.82) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 
