@@ -17,8 +17,7 @@ import { ClubsPage } from './pages/ClubsPage';
 import { StudentPortalPage } from './pages/StudentPortalPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { CertificateVerifyPage } from './pages/CertificateVerifyPage';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
+import { AuthStudioPage } from './pages/AuthStudioPage';
 
 const ProtectedAdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAdmin, isAuthenticated } = useAuth();
@@ -79,8 +78,10 @@ export const AppContent: React.FC = () => {
               </ProtectedAdminRoute>
             }
           />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route element={<AuthStudioPage />}>
+            <Route path="/login" element={null} />
+            <Route path="/register" element={null} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

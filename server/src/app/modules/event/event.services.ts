@@ -106,7 +106,7 @@ const create = async (user: CurrentUser, payload: CreateEventPayload) => {
               create: {
                 sponsorId: sponsorship.sponsorId,
                 amountFunded: sponsorship.amountFunded,
-                sponsorshipTier: sponsorship.sponsorshipTier,
+                sponsorshipTier: sponsorship.sponsorshipTier ?? null,
               },
             },
           }
@@ -189,7 +189,7 @@ const updateStatus = async (adminId: number, id: number, status: EventStatus) =>
         organizerName: event.createdBy.fullName || "Event Organizer",
         eventTitle: event.title,
         startTime: event.startTime,
-        venueName: event.venue?.name,
+        venueName: event.venue?.venueName,
         clubName: event.club?.clubName,
       }).catch((err) => {
         console.error("[Email] Failed to send event approval email:", err?.message || err);

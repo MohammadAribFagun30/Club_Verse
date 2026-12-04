@@ -9,3 +9,12 @@ export const parseId = (value: unknown, name = "id"): number => {
   }
   return id;
 };
+
+// Ensures a string route param is a non-empty string, or throws 400.
+export const parseParamString = (value: unknown, name = "param"): string => {
+  const resolved = Array.isArray(value) ? value[0] : value;
+  if (typeof resolved !== "string" || !resolved.trim()) {
+    throw new AppError(`Invalid ${name}`, httpStatus.BAD_REQUEST);
+  }
+  return resolved.trim();
+};

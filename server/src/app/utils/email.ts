@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 import { Resend } from "resend";
 import config from "../config";
 
@@ -11,7 +11,7 @@ interface SendEmailOptions {
 
 // Lazy-initialized clients
 let resendClient: Resend | null = null;
-let nodemailerTransporter: nodemailer.Transporter | null = null;
+let nodemailerTransporter: Transporter | null = null;
 
 const getResendClient = (): Resend | null => {
   if (!resendClient && config.email.resendApiKey) {
@@ -20,7 +20,7 @@ const getResendClient = (): Resend | null => {
   return resendClient;
 };
 
-const getNodemailerTransporter = (): nodemailer.Transporter | null => {
+const getNodemailerTransporter = (): Transporter | null => {
   if (!nodemailerTransporter && config.email.smtp.host && config.email.smtp.user) {
     nodemailerTransporter = nodemailer.createTransport({
       host: config.email.smtp.host,
@@ -98,8 +98,8 @@ export const sendRegistrationConfirmedEmail = async (
     eventTitle: string;
     passNumber: string;
     startTime: Date | string;
-    venueName?: string;
-    clubName?: string;
+    venueName?: string | undefined;
+    clubName?: string | undefined;
   }
 ) => {
   const formattedDate = new Date(data.startTime).toLocaleString("en-US", {
@@ -204,8 +204,8 @@ export const sendEventApprovedEmail = async (
     organizerName: string;
     eventTitle: string;
     startTime: Date | string;
-    venueName?: string;
-    clubName?: string;
+    venueName?: string | undefined;
+    clubName?: string | undefined;
   }
 ) => {
   const formattedDate = new Date(data.startTime).toLocaleString("en-US", {

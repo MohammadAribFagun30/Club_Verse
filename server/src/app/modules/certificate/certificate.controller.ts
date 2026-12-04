@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
+import { parseId, parseParamString } from "../../utils/parseId";
 import { certificateServices } from "./certificate.services";
 
 const issue = catchAsync(async (req, res) => {
@@ -30,7 +30,8 @@ const getById = catchAsync(async (req, res) => {
 });
 
 const verify = catchAsync(async (req, res) => {
-  const result = await certificateServices.verify(req.params.certificateNumber);
+  const certificateNumber = parseParamString(req.params.certificateNumber, "certificateNumber");
+  const result = await certificateServices.verify(certificateNumber);
   sendResponse(res, { statusCode: httpStatus.OK, success: true, message: "Certificate verified", data: result });
 });
 

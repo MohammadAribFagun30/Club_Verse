@@ -543,7 +543,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
                     {t('Dashboard')}
                   </span>
                 </div>
@@ -565,7 +565,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <Folder className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
                     {t('Workspace')}
                   </span>
                 </div>
@@ -585,7 +585,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <UserIcon className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#14161B]/90 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-white/10 shadow-md whitespace-nowrap">
+                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
                     {t('Profile')}
                   </span>
                 </div>

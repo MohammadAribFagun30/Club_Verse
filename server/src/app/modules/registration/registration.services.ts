@@ -65,7 +65,7 @@ const register = async (userId: number, eventId: number) => {
       eventTitle: event.title,
       passNumber: `REG-${registration.id}`,
       startTime: event.startTime,
-      venueName: event.venue?.name,
+      venueName: event.venue?.venueName,
       clubName: event.club?.clubName,
     }).catch((err) => {
       console.error("[Email] Failed to send registration confirmation email:", err?.message || err);

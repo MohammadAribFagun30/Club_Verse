@@ -42,7 +42,7 @@ export const ScrollToTop: React.FC = () => {
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'
-      } bg-[#222222] hover:bg-black text-white hover:-translate-y-1 active:translate-y-0 active:scale-95 border border-[#333333]/30 dark:border-white/15 dark:bg-[#181A20] dark:hover:bg-[#242731] dark:hover:border-white/25`}
+      } bg-[#222222] hover:bg-black text-white hover:-translate-y-1 active:translate-y-0 active:scale-95 border border-[#333333]/30 dark:border-[#212B3B] dark:bg-[#121822] dark:hover:bg-[#18212F] dark:hover:border-[#06B6D4]/60`}
     >
       <ArrowUp className="w-5 h-5 text-white" strokeWidth={2.2} />
     </button>
