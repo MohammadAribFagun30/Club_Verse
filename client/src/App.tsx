@@ -13,6 +13,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { WelcomePage } from './pages/WelcomePage';
 import { HomePage } from './pages/HomePage';
 import { EventsPage } from './pages/EventsPage';
+import { CalendarPage } from './pages/CalendarPage';
 import { ClubsPage } from './pages/ClubsPage';
 import { StudentPortalPage } from './pages/StudentPortalPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
@@ -52,6 +53,7 @@ export const AppContent: React.FC = () => {
           <Route path="/" element={<WelcomePage />} />
           <Route path="/home" element={<HomePage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/clubs" element={<ClubsPage />} />
           <Route path="/verify" element={<CertificateVerifyPage />} />
           <Route

@@ -62,6 +62,11 @@ const bnTranslations: Record<string, string> = {
   'Completed Events': 'সমাপ্ত ইভেন্টসমূহ',
   'Finished Events': 'সমাপ্ত ইভেন্টসমূহ',
   'Events that have concluded': 'যেসব ইভেন্ট ইতিপূর্বে সমাপ্ত হয়েছে',
+  'Calendar': 'ক্যালেন্ডার',
+  'Event Calendar': 'ইভেন্ট ক্যালেন্ডার',
+  'Today': 'আজ',
+  'Upcoming Schedule': 'আসন্ন সময়সূচি',
+  'Upcoming campus events, technical workshops, and schedules, month by month.': 'মাস অনুযায়ী আসন্ন ক্যাম্পাস ইভেন্ট, টেকনিক্যাল ওয়ার্কশপ এবং সময়সূচি।',
   'Past campus events and workshops': 'পূর্ববর্তী ক্যাম্পাস ইভেন্ট ও ওয়ার্কশপের ইতিহাস',
   'Refresh': 'রিফ্রেশ',
 

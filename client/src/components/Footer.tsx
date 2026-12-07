@@ -21,6 +21,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-[var(--text)] text-xs font-semibold uppercase tracking-wider mb-3">{t('Portal Navigation')}</h4>
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/events" className="hover:text-[var(--text)] transition-colors">{t('Browse Events & Workshops')}</Link></li>
+              <li><Link to="/calendar" className="hover:text-[var(--text)] transition-colors">{t('Event Calendar')}</Link></li>
               <li><Link to="/clubs" className="hover:text-[var(--text)] transition-colors">{t('Clubs & Annual Leaderboard')}</Link></li>
               <li><Link to="/verify" className="hover:text-[var(--text)] transition-colors">{t('Public Certificate Verification')}</Link></li>
               <li><Link to="/my-activity" className="hover:text-[var(--text)] transition-colors">{t('My Passes & Feedback')}</Link></li>
