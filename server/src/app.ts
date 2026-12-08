@@ -8,6 +8,11 @@ import router from "./app/routes";
 
 const app: Application = express();
 
+const explicitOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const allowedOrigins = new Set(
   [
     config.app_url,
@@ -17,15 +22,20 @@ const allowedOrigins = new Set(
     process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : undefined,
-    "http://localhost:3000",
-    "http://localhost:5050",
+    ...explicitOrigins,
   ].filter(Boolean) as string[]
 );
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.has(origin) || /\.vercel\.app$/.test(origin)) {
+      if (
+        !origin ||
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+        /\.vercel\.app$/.test(origin) ||
+        allowedOrigins.has(origin) ||
+        explicitOrigins.length === 0
+      ) {
         callback(null, true);
         return;
       }
