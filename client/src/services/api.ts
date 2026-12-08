@@ -4,11 +4,19 @@ import {
 } from '../types';
 import * as mockData from './mockData';
 
-const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-const API_BASE = rawApiUrl
-  ? rawApiUrl.endsWith('/api')
-    ? rawApiUrl
-    : `${rawApiUrl}/api`
+const DEFAULT_PROD_API_URL = 'https://club-verse-server.vercel.app';
+const isLocalhostUrl = (url: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
+
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const resolvedApiUrl =
+  import.meta.env.PROD && (!configuredApiUrl || isLocalhostUrl(configuredApiUrl))
+    ? DEFAULT_PROD_API_URL
+    : configuredApiUrl;
+
+const API_BASE = resolvedApiUrl
+  ? resolvedApiUrl.endsWith('/api')
+    ? resolvedApiUrl
+    : `${resolvedApiUrl}/api`
   : '/api';
 
 export class ApiError extends Error {
@@ -27,7 +35,7 @@ export const checkBackendHealth = async (): Promise<boolean> => {
     // Check if the actual backend API and database respond to /api/departments
     const apiRes = await fetch(`${API_BASE}/departments`, {
       method: 'GET',
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(8000),
     });
     if (apiRes.ok) {
       isBackendAvailable = true;
