@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { dashboardServices } from "./dashboard.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { dashboardServices } from "./dashboard.services.js";
 
 const getStats = catchAsync(async (_req, res) => {
   const result = await dashboardServices.getStats();

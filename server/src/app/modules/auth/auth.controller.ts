@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { authServices } from "./auth.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { authServices } from "./auth.services.js";
 
 const register = catchAsync(async (req, res) => {
   const result = await authServices.register(req.body);

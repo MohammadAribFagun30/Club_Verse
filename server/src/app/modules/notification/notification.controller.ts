@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { notificationServices } from "./notification.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { notificationServices } from "./notification.services.js";
 
 const getMy = catchAsync(async (req, res) => {
   const result = await notificationServices.getMy(req.user!.id);

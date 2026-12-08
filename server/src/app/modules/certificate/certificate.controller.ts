@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId, parseParamString } from "../../utils/parseId";
-import { certificateServices } from "./certificate.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId, parseParamString } from "../../utils/parseId.js";
+import { certificateServices } from "./certificate.services.js";
 
 const issue = catchAsync(async (req, res) => {
   const result = await certificateServices.issue(req.user!.id, req.body.registrationId);

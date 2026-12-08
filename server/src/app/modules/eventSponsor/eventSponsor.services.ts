@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
-import { prisma } from "../../lib/prisma";
-import { AppError } from "../../utils/appError";
-import { createAuditLog } from "../../utils/logger";
+import { prisma } from "../../lib/prisma.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog } from "../../utils/logger.js";
 
 type LedgerPayload = { eventId: number; sponsorId: number; amountFunded: number; sponsorshipTier?: string };
 

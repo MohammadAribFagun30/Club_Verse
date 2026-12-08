@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { auditLogServices } from "./auditLog.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { auditLogServices } from "./auditLog.services.js";
 
 const getAll = catchAsync(async (req, res) => {
   const result = await auditLogServices.getAll(req.query as Record<string, string>);

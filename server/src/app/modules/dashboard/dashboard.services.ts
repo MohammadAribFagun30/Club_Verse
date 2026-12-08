@@ -1,4 +1,4 @@
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../lib/prisma.js";
 
 // Summary numbers for the admin dashboard.
 const getStats = async () => {

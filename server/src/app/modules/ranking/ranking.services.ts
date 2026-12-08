@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import { prisma } from "../../lib/prisma";
-import { EventStatus } from "../../../generated/prisma/enums";
-import { AppError } from "../../utils/appError";
-import { createAuditLog } from "../../utils/logger";
+import { prisma } from "../../lib/prisma.js";
+import { EventStatus } from "../../../generated/prisma/enums.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog } from "../../utils/logger.js";
 
 // Weights from the proposal: Participants/Events 35%, Sponsorship 35%, Feedback 30%.
 const WEIGHTS = { events: 0.35, sponsorship: 0.35, feedback: 0.3 };

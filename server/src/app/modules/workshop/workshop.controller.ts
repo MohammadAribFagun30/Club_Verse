@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { workshopServices } from "./workshop.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { workshopServices } from "./workshop.services.js";
 
 const getAll = catchAsync(async (req, res) => {
   const result = await workshopServices.getAll(req.query as Record<string, string>);

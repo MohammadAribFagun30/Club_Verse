@@ -1,6 +1,6 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { Resend } from "resend";
-import config from "../config";
+import config from "../config/index.js";
 
 interface SendEmailOptions {
   to: string;

@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 
 // Writes a row to audit_logs for critical actions.
 export const createAuditLog = (

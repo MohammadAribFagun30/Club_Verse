@@ -1,10 +1,10 @@
 import express, { type Application, type Request, type Response } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import config from "./app/config";
-import { globalErrorHandler } from "./app/middleware/globalErrorHandler";
-import { routeHandler } from "./app/middleware/routerHandler";
-import router from "./app/routes";
+import config from "./app/config/index.js";
+import { globalErrorHandler } from "./app/middleware/globalErrorHandler.js";
+import { routeHandler } from "./app/middleware/routerHandler.js";
+import router from "./app/routes/index.js";
 
 const app: Application = express();
 
@@ -74,4 +74,4 @@ app.use("/api", router);
 app.use(routeHandler);
 app.use(globalErrorHandler);
 
-export default app;
+export { app };

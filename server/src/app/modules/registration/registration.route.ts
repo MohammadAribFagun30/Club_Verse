@@ -1,9 +1,9 @@
 import { Router } from "express";
-import auth from "../../middleware/auth";
-import validateRequest from "../../middleware/validateRequest";
-import { Role } from "../../../generated/prisma/enums";
-import { registrationController } from "./registration.controller";
-import { createRegistrationSchema } from "./registration.validations";
+import auth from "../../middleware/auth.js";
+import validateRequest from "../../middleware/validateRequest.js";
+import { Role } from "../../../generated/prisma/enums.js";
+import { registrationController } from "./registration.controller.js";
+import { createRegistrationSchema } from "./registration.validations.js";
 
 const router = Router();
 

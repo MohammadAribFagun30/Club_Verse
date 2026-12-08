@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { prisma } from "../src/app/lib/prisma";
-import { EventStatus, RegistrationStatus, Role } from "../src/generated/prisma/enums";
+import { prisma } from "../src/app/lib/prisma.js";
+import { EventStatus, RegistrationStatus, Role } from "../src/generated/prisma/enums.js";
 
 const main = async () => {
   console.log("Starting IIUC ClubVerse database seed...");

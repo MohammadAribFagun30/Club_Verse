@@ -1,11 +1,11 @@
 import bcrypt from "bcryptjs";
 import httpStatus from "http-status";
-import config from "../../config";
-import { prisma } from "../../lib/prisma";
-import { AppError } from "../../utils/appError";
-import { jwtUtils } from "../../utils/jwt";
-import { createAuditLog } from "../../utils/logger";
-import { userPublicSelect } from "../../utils/userSelect";
+import config from "../../config/index.js";
+import { prisma } from "../../lib/prisma.js";
+import { AppError } from "../../utils/appError.js";
+import { jwtUtils } from "../../utils/jwt.js";
+import { createAuditLog } from "../../utils/logger.js";
+import { userPublicSelect } from "../../utils/userSelect.js";
 
 type RegisterPayload = {
   studentId: string;

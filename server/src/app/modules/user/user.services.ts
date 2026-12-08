@@ -1,11 +1,11 @@
 import bcrypt from "bcryptjs";
 import httpStatus from "http-status";
-import config from "../../config";
-import { prisma } from "../../lib/prisma";
-import type { Role } from "../../../generated/prisma/enums";
-import { AppError } from "../../utils/appError";
-import { createAuditLog } from "../../utils/logger";
-import { userPublicSelect } from "../../utils/userSelect";
+import config from "../../config/index.js";
+import { prisma } from "../../lib/prisma.js";
+import type { Role } from "../../../generated/prisma/enums.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog } from "../../utils/logger.js";
+import { userPublicSelect } from "../../utils/userSelect.js";
 
 const getAll = (query: { role?: string; departmentId?: string; search?: string }) =>
   prisma.user.findMany({

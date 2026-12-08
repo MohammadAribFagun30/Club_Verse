@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { rankingServices } from "./ranking.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { rankingServices } from "./ranking.services.js";
 
 const generate = catchAsync(async (req, res) => {
   const result = await rankingServices.generate(req.user!.id, req.body.year);

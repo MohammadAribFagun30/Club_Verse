@@ -1,10 +1,10 @@
 import httpStatus from "http-status";
-import { prisma } from "../../lib/prisma";
-import { EventStatus, RegistrationStatus, Role } from "../../../generated/prisma/enums";
-import { AppError } from "../../utils/appError";
-import { createAuditLog, notifyUser } from "../../utils/logger";
-import { userPublicSelect } from "../../utils/userSelect";
-import { sendRegistrationConfirmedEmail } from "../../utils/email";
+import { prisma } from "../../lib/prisma.js";
+import { EventStatus, RegistrationStatus, Role } from "../../../generated/prisma/enums.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog, notifyUser } from "../../utils/logger.js";
+import { userPublicSelect } from "../../utils/userSelect.js";
+import { sendRegistrationConfirmedEmail } from "../../utils/email.js";
 
 type CurrentUser = { id: number; role: Role };
 

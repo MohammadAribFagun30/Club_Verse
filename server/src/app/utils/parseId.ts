@@ -1,5 +1,5 @@
 import httpStatus from "http-status";
-import { AppError } from "./appError";
+import { AppError } from "./appError.js";
 
 // Converts a route param like "12" to a number, or throws 400.
 export const parseId = (value: unknown, name = "id"): number => {

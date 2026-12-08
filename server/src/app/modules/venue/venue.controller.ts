@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { venueServices } from "./venue.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { venueServices } from "./venue.services.js";
 
 const getAll = catchAsync(async (req, res) => {
   const result = await venueServices.getAll(req.query as Record<string, string>);

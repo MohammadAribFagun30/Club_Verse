@@ -1,9 +1,9 @@
 import httpStatus from "http-status";
-import config from "../../config";
-import { prisma } from "../../lib/prisma";
-import { RegistrationStatus, Role } from "../../../generated/prisma/enums";
-import { AppError } from "../../utils/appError";
-import { createAuditLog, notifyUser } from "../../utils/logger";
+import config from "../../config/index.js";
+import { prisma } from "../../lib/prisma.js";
+import { RegistrationStatus, Role } from "../../../generated/prisma/enums.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog, notifyUser } from "../../utils/logger.js";
 
 type CurrentUser = { id: number; role: Role };
 

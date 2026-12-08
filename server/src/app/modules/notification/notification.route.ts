@@ -1,9 +1,9 @@
 import { Router } from "express";
-import auth from "../../middleware/auth";
-import validateRequest from "../../middleware/validateRequest";
-import { Role } from "../../../generated/prisma/enums";
-import { notificationController } from "./notification.controller";
-import { sendNotificationSchema } from "./notification.validations";
+import auth from "../../middleware/auth.js";
+import validateRequest from "../../middleware/validateRequest.js";
+import { Role } from "../../../generated/prisma/enums.js";
+import { notificationController } from "./notification.controller.js";
+import { sendNotificationSchema } from "./notification.validations.js";
 
 const router = Router();
 

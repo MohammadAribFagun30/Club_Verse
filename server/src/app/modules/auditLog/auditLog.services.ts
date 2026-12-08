@@ -1,4 +1,4 @@
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../lib/prisma.js";
 
 const getAll = (query: { userId?: string; action?: string; entityType?: string; limit?: string }) =>
   prisma.auditLog.findMany({

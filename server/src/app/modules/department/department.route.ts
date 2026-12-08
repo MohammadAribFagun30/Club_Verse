@@ -1,9 +1,9 @@
 import { Router } from "express";
-import auth from "../../middleware/auth";
-import validateRequest from "../../middleware/validateRequest";
-import { Role } from "../../../generated/prisma/enums";
-import { departmentController } from "./department.controller";
-import { createDepartmentSchema, updateDepartmentSchema } from "./department.validations";
+import auth from "../../middleware/auth.js";
+import validateRequest from "../../middleware/validateRequest.js";
+import { Role } from "../../../generated/prisma/enums.js";
+import { departmentController } from "./department.controller.js";
+import { createDepartmentSchema, updateDepartmentSchema } from "./department.validations.js";
 
 const router = Router();
 

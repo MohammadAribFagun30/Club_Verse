@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { feedbackServices } from "./feedback.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { feedbackServices } from "./feedback.services.js";
 
 const create = catchAsync(async (req, res) => {
   const result = await feedbackServices.create(req.user!.id, req.body);

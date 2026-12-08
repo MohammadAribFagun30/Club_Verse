@@ -1,9 +1,9 @@
 import { Router } from "express";
-import auth from "../../middleware/auth";
-import validateRequest from "../../middleware/validateRequest";
-import { Role } from "../../../generated/prisma/enums";
-import { sponsorController } from "./sponsor.controller";
-import { createSponsorSchema, updateSponsorSchema } from "./sponsor.validations";
+import auth from "../../middleware/auth.js";
+import validateRequest from "../../middleware/validateRequest.js";
+import { Role } from "../../../generated/prisma/enums.js";
+import { sponsorController } from "./sponsor.controller.js";
+import { createSponsorSchema, updateSponsorSchema } from "./sponsor.validations.js";
 
 const router = Router();
 

@@ -1,20 +1,20 @@
 import { Router } from "express";
-import { authRoutes } from "../modules/auth/auth.route";
-import { userRoutes } from "../modules/user/user.route";
-import { departmentRoutes } from "../modules/department/department.route";
-import { clubRoutes } from "../modules/club/club.route";
-import { venueRoutes } from "../modules/venue/venue.route";
-import { eventRoutes } from "../modules/event/event.route";
-import { workshopRoutes } from "../modules/workshop/workshop.route";
-import { registrationRoutes } from "../modules/registration/registration.route";
-import { certificateRoutes } from "../modules/certificate/certificate.route";
-import { sponsorRoutes } from "../modules/sponsor/sponsor.route";
-import { eventSponsorRoutes } from "../modules/eventSponsor/eventSponsor.route";
-import { feedbackRoutes } from "../modules/feedback/feedback.route";
-import { rankingRoutes } from "../modules/ranking/ranking.route";
-import { auditLogRoutes } from "../modules/auditLog/auditLog.route";
-import { notificationRoutes } from "../modules/notification/notification.route";
-import { dashboardRoutes } from "../modules/dashboard/dashboard.route";
+import { authRoutes } from "../modules/auth/auth.route.js";
+import { userRoutes } from "../modules/user/user.route.js";
+import { departmentRoutes } from "../modules/department/department.route.js";
+import { clubRoutes } from "../modules/club/club.route.js";
+import { venueRoutes } from "../modules/venue/venue.route.js";
+import { eventRoutes } from "../modules/event/event.route.js";
+import { workshopRoutes } from "../modules/workshop/workshop.route.js";
+import { registrationRoutes } from "../modules/registration/registration.route.js";
+import { certificateRoutes } from "../modules/certificate/certificate.route.js";
+import { sponsorRoutes } from "../modules/sponsor/sponsor.route.js";
+import { eventSponsorRoutes } from "../modules/eventSponsor/eventSponsor.route.js";
+import { feedbackRoutes } from "../modules/feedback/feedback.route.js";
+import { rankingRoutes } from "../modules/ranking/ranking.route.js";
+import { auditLogRoutes } from "../modules/auditLog/auditLog.route.js";
+import { notificationRoutes } from "../modules/notification/notification.route.js";
+import { dashboardRoutes } from "../modules/dashboard/dashboard.route.js";
 
 const router = Router();
 

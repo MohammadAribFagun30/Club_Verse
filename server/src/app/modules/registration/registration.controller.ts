@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import catchAsync from "../../utils/catchAsync";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/parseId";
-import { registrationServices } from "./registration.services";
+import catchAsync from "../../utils/catchAsync.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/parseId.js";
+import { registrationServices } from "./registration.services.js";
 
 const register = catchAsync(async (req, res) => {
   const result = await registrationServices.register(req.user!.id, req.body.eventId);

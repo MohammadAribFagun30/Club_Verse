@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
-import { prisma } from "../../lib/prisma";
-import { RegistrationStatus } from "../../../generated/prisma/enums";
-import { AppError } from "../../utils/appError";
-import { createAuditLog } from "../../utils/logger";
+import { prisma } from "../../lib/prisma.js";
+import { RegistrationStatus } from "../../../generated/prisma/enums.js";
+import { AppError } from "../../utils/appError.js";
+import { createAuditLog } from "../../utils/logger.js";
 
 type FeedbackPayload = { eventId: number; rating: number; comments?: string };
 
