@@ -16,8 +16,12 @@ const fullInclude = {
   },
 };
 
-const buildUrl = (registrationId: number) =>
-  `${config.app_url ?? "http://localhost:5050"}/certificates/CERT-${registrationId}.pdf`;
+const buildUrl = (registrationId: number) => {
+  const baseUrl =
+    config.app_url ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:5050");
+  return `${baseUrl}/certificates/CERT-${registrationId}.pdf`;
+};
 
 // Issues a certificate for one ATTENDED registration.
 const issue = async (adminId: number, registrationId: number) => {
