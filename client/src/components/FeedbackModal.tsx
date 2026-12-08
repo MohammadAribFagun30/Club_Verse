@@ -18,6 +18,13 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const [rating, setRating] = useState<number>(5);
+  const [hoverRating, setHoverRating] = useState<number>(0);
+  const [comments, setComments] = useState<string>('');
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const toast = useToast();
+  const { isBn } = useLanguage();
+
   React.useEffect(() => {
     if (!eventId) return;
     // Lock background page scroll while feedback modal is open
@@ -38,13 +45,6 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   }, [eventId, onClose]);
 
   if (!eventId || typeof document === 'undefined') return null;
-
-  const [rating, setRating] = useState<number>(5);
-  const [hoverRating, setHoverRating] = useState<number>(0);
-  const [comments, setComments] = useState<string>('');
-  const [submitting, setSubmitting] = useState<boolean>(false);
-  const toast = useToast();
-  const { isBn } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,7 +114,8 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
             </label>
             <div className="flex items-center justify-center gap-1.5">
               {[1, 2, 3, 4, 5].map((star) => {
-                const filled = (hoverRating || rating) >= star;
+                const activeValue = hoverRating || rating;
+                const filled = activeValue >= star;
                 return (
                   <button
                     type="button"
@@ -122,22 +123,22 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
                     onClick={() => setRating(star)}
-                    className="p-1 focus:outline-none cursor-pointer"
+                    className="p-1 focus:outline-none cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95"
                   >
                     <Star
-                      className={`w-6 h-6 ${
+                      className={`w-6 h-6 transition-colors duration-150 ${
                         filled
-                          ? 'fill-[var(--highlight)] text-[var(--highlight)]'
-                          : 'text-[var(--border)]'
-                      } transition-colors`}
-                      strokeWidth={1.5}
+                          ? 'fill-[#D97706] text-[#D97706] dark:fill-[#F59E0B] dark:text-[#F59E0B]'
+                          : 'text-[#C8C8C8] dark:text-[#334155]'
+                      }`}
+                      strokeWidth={1.6}
                     />
                   </button>
                 );
               })}
             </div>
-            <span className="text-xs font-mono font-medium text-[var(--highlight)] block">
-              {ratingLabel(rating)}
+            <span className="text-xs font-mono font-medium text-[#B45309] dark:text-[#FBBF24] block">
+              {ratingLabel(hoverRating || rating)}
             </span>
           </div>
 

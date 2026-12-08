@@ -83,7 +83,8 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
 
   const beamDarkId = `${idPrefix}-beam-dark`;
   const beamLightId = `${idPrefix}-beam-light`;
-  const shadeLitId = `${idPrefix}-shade-lit`;
+  const shadeLitDarkId = `${idPrefix}-shade-lit-dark`;
+  const shadeLitLightId = `${idPrefix}-shade-lit-light`;
   const shadeUnlitDarkId = `${idPrefix}-shade-unlit-dark`;
   const shadeUnlitLightId = `${idPrefix}-shade-unlit-light`;
   const poleMetalId = `${idPrefix}-pole-metal`;
@@ -107,9 +108,9 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
             <stop offset="100%" stopColor="#E6B16A" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={beamLightId} x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#FFF5E0" stopOpacity="0.65" />
-            <stop offset="55%" stopColor="#F5DEB3" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#F5DEB3" stopOpacity="0" />
+            <stop offset="0%" stopColor="#D97706" stopOpacity="0.30" />
+            <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -132,11 +133,18 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
         aria-label="Interactive studio lamp"
       >
         <defs>
-          <linearGradient id={shadeLitId} x1="50%" y1="0%" x2="50%" y2="100%">
+          <linearGradient id={shadeLitDarkId} x1="50%" y1="0%" x2="50%" y2="100%">
             <stop offset="0%" stopColor="#CF9653" />
             <stop offset="50%" stopColor="#EAC186" />
             <stop offset="92%" stopColor="#FCE9C9" />
             <stop offset="100%" stopColor="#FFF6E5" />
+          </linearGradient>
+
+          <linearGradient id={shadeLitLightId} x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stopColor="#9E581C" />
+            <stop offset="48%" stopColor="#C87E34" />
+            <stop offset="90%" stopColor="#E6A954" />
+            <stop offset="100%" stopColor="#F5CC82" />
           </linearGradient>
 
           <linearGradient id={shadeUnlitDarkId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -146,9 +154,9 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
           </linearGradient>
 
           <linearGradient id={shadeUnlitLightId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#D6D2C9" />
-            <stop offset="55%" stopColor="#C4BFB5" />
-            <stop offset="100%" stopColor="#B3AEA4" />
+            <stop offset="0%" stopColor="#5C5E66" />
+            <stop offset="55%" stopColor="#45474E" />
+            <stop offset="100%" stopColor="#32343A" />
           </linearGradient>
 
           <linearGradient id={poleMetalId} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -225,12 +233,22 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
 
         {/* Tapered Architectural Lampshade */}
         {lampOn ? (
-          <path
-            d="M 96 58 Q 140 53 184 58 L 204 144 Q 140 151 76 144 Z"
-            fill={`url(#${shadeLitId})`}
-            stroke="rgba(255, 240, 210, 0.45)"
-            strokeWidth="1"
-          />
+          <>
+            <path
+              d="M 96 58 Q 140 53 184 58 L 204 144 Q 140 151 76 144 Z"
+              fill={`url(#${shadeLitDarkId})`}
+              stroke="rgba(255, 240, 210, 0.45)"
+              strokeWidth="1"
+              className="hidden dark:block"
+            />
+            <path
+              d="M 96 58 Q 140 53 184 58 L 204 144 Q 140 151 76 144 Z"
+              fill={`url(#${shadeLitLightId})`}
+              stroke="rgba(120, 66, 18, 0.55)"
+              strokeWidth="1.1"
+              className="block dark:hidden"
+            />
+          </>
         ) : (
           <>
             <path
@@ -243,8 +261,8 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
             <path
               d="M 96 58 Q 140 53 184 58 L 204 144 Q 140 151 76 144 Z"
               fill={`url(#${shadeUnlitLightId})`}
-              stroke="rgba(60, 60, 60, 0.22)"
-              strokeWidth="1"
+              stroke="rgba(34, 34, 34, 0.45)"
+              strokeWidth="1.1"
               className="block dark:hidden"
             />
           </>
@@ -255,8 +273,12 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
           cy="58"
           rx="44"
           ry="5"
-          fill={lampOn ? '#BD8244' : '#25272E'}
-          opacity="0.85"
+          className={
+            lampOn
+              ? 'fill-[#8F4E18] dark:fill-[#BD8244]'
+              : 'fill-[#32343A] dark:fill-[#25272E]'
+          }
+          opacity="0.92"
         />
 
         {/* Pull-Cord Line & Brass Bead */}
@@ -265,10 +287,13 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
           y1="145"
           x2="178"
           y2={212 + pullOffset}
-          stroke={lampOn ? '#F5DFBA' : '#9A9EA8'}
-          strokeWidth="1.6"
+          strokeWidth="1.75"
           strokeLinecap="round"
-          className={!isDragging ? 'transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]' : ''}
+          className={`${
+            lampOn
+              ? 'stroke-[#4A3219] dark:stroke-[#F5DFBA]'
+              : 'stroke-[#222222] dark:stroke-[#9A9EA8]'
+          } ${!isDragging ? 'transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]' : ''}`}
         />
         <circle cx="178" cy="147" r="2.2" fill={`url(#${brassAccentId})`} />
 
@@ -279,11 +304,14 @@ export const StudioLamp: React.FC<StudioLampProps> = ({
           <ellipse
             cx="0"
             cy="0"
-            rx="4.2"
-            ry="6.5"
-            fill={lampOn ? '#E7C084' : '#A6AAB4'}
-            stroke={lampOn ? '#FFF3DC' : 'rgba(255,255,255,0.35)'}
-            strokeWidth="0.9"
+            rx="4.4"
+            ry="6.8"
+            strokeWidth="1"
+            className={
+              lampOn
+                ? 'fill-[#9A6326] stroke-[#4A3219] dark:fill-[#E7C084] dark:stroke-[#FFF3DC]'
+                : 'fill-[#3F4147] stroke-[#1A1A1C] dark:fill-[#A6AAB4] dark:stroke-white/35'
+            }
           />
           {!lampOn && !isDragging && (
             <circle

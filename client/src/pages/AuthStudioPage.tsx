@@ -101,8 +101,8 @@ export const AuthStudioPage: React.FC = () => {
     <div
       className={`relative min-h-[calc(100vh-3.5rem)] flex flex-col justify-center items-center px-4 py-10 overflow-hidden transition-colors duration-700 ${
         lampOn
-          ? 'bg-[#EAE7E0] text-[#222222] dark:bg-[#0D0B09] dark:text-[#F4F4F5]'
-          : 'bg-[#DDDAD3] text-[#222222] dark:bg-[#070709] dark:text-[#F4F4F5]'
+          ? 'bg-[#E6E4DE] text-[#222222] dark:bg-[#0D0B09] dark:text-[#F4F4F5]'
+          : 'bg-[#D6D3CB] text-[#222222] dark:bg-[#070709] dark:text-[#F4F4F5]'
       }`}
     >
       {/* Subtle Architectural Warm Room Wash when Lamp is ON */}
@@ -112,7 +112,7 @@ export const AuthStudioPage: React.FC = () => {
         }`}
       >
         <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_34%_42%,rgba(235,178,104,0.13)_0%,rgba(160,108,54,0.05)_42%,transparent_75%)]" />
-        <div className="block dark:hidden absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_34%_42%,rgba(255,244,224,0.75)_0%,transparent_72%)]" />
+        <div className="block dark:hidden absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_34%_42%,rgba(217,138,44,0.12)_0%,rgba(245,190,100,0.05)_45%,transparent_72%)]" />
       </div>
 
       {/* Interactive Stage Container */}
