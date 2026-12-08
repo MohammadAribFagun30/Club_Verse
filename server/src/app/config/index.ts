@@ -7,6 +7,7 @@ export default {
   node_env: process.env.NODE_ENV,
   port: process.env.PORT || 5050,
   app_url: process.env.APP_URL,
+  client_url: process.env.CLIENT_URL,
   bcrypt_salt_rounds: process.env.BCRYPT_SALT_ROUNDS!,
   jwt_access_secret: process.env.JWT_ACCESS_SECRET!,
   jwt_refresh_secret: process.env.JWT_REFRESH_SECRET!,

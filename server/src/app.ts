@@ -8,33 +8,39 @@ import router from "./app/routes";
 
 const app: Application = express();
 
-const explicitOrigins = (process.env.CORS_ORIGINS || "")
+const normalizeOrigin = (value?: string) => value?.trim().replace(/\/+$/, "");
+
+const configuredClientOrigins = (config.client_url || "")
   .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
+  .map((o) => normalizeOrigin(o))
+  .filter(Boolean) as string[];
 
 const allowedOrigins = new Set(
   [
-    config.app_url,
-    process.env.CLIENT_URL,
-    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
-    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : undefined,
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined,
-    ...explicitOrigins,
+    normalizeOrigin(config.app_url),
+    normalizeOrigin(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined),
+    normalizeOrigin(
+      process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : undefined
+    ),
+    normalizeOrigin(
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : undefined
+    ),
+    ...configuredClientOrigins,
   ].filter(Boolean) as string[]
 );
 
 app.use(
   cors({
     origin: (origin, callback) => {
+      const normalized = normalizeOrigin(origin);
       if (
-        !origin ||
-        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
-        /\.vercel\.app$/.test(origin) ||
-        allowedOrigins.has(origin) ||
-        explicitOrigins.length === 0
+        !normalized ||
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalized) ||
+        /\.vercel\.app$/.test(normalized) ||
+        allowedOrigins.has(normalized) ||
+        (config.node_env !== "production" && configuredClientOrigins.length === 0)
       ) {
         callback(null, true);
         return;
