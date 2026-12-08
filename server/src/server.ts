@@ -1,5 +1,5 @@
 import express from "express";
-import { app } from "./app.js";
+import { app } from "./application.js";
 import config from "./app/config/index.js";
 
 void express;
