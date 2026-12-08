@@ -5,16 +5,26 @@ import { Prisma } from "../../generated/prisma/client.js";
 import config from "../config/index.js";
 import {AppError} from "../utils/appError.js";
 
+const sanitizeLogText = (value?: string): string | undefined => {
+	if (!value) return value;
+	return value
+		.replace(/(postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|sqlserver):\/\/[^\s"'`)]+/gi, "[REDACTED_DB_URL]")
+		.replace(/([a-zA-Z][a-zA-Z\d+.-]*:\/\/)([^@\s/]+@)/g, "$1[REDACTED]@")
+		.replace(/((?:https?|wss?|smtps?):\/\/[^\s"'`?)]+)\?[^\s"'`)]+/gi, "$1?[REDACTED]")
+		.replace(/\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi, "Bearer [REDACTED]")
+		.replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\b/g, "[REDACTED_JWT]")
+		.replace(
+			/((?:password|passwd|pwd|secret|jwt[_-]?(?:access|refresh)?[_-]?secret|api[_-]?key|token|access[_-]?token|refresh[_-]?token|authorization|connection[_-]?string|database[_-]?url)\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;}\]]+)/gi,
+			"$1[REDACTED]",
+		);
+};
+
 export const globalErrorHandler = async (
 	err: any,
 	_req: Request,
 	res: Response,
 	_next: NextFunction,
 ) => {
-	if (config.node_env === "development") {
-		console.log("Error from Global Error Handler", err);
-	}
-
 	let statusCode: number = httpStatus.INTERNAL_SERVER_ERROR;
 	let errorMessage = err.message || "Internal Server Error";
 	const errorName = err.name || "Internal Server Error";
@@ -63,6 +73,20 @@ export const globalErrorHandler = async (
 	}
 
 	const isDevelopment = config.node_env === "development";
+
+	if (statusCode >= 500) {
+		console.error("Unhandled server error:", {
+			statusCode,
+			name: err?.name || errorName,
+			code: err?.code ?? err?.errorCode ?? err?.cause?.code,
+			pgCode: err?.originalCode ?? err?.cause?.originalCode,
+			message: sanitizeLogText(err?.message || errorMessage),
+			stack: sanitizeLogText(err?.stack),
+		});
+	} else if (isDevelopment) {
+		console.log("Error from Global Error Handler", err);
+	}
+
 	// 4xx messages are deliberate and safe to show; hide 5xx details outside development
 	const exposeMessage = isDevelopment || statusCode < 500;
 
