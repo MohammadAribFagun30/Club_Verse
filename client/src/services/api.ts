@@ -340,18 +340,40 @@ export const apiSponsors = {
     });
   },
 
-  recordFunding: async (data: { eventId: number; sponsorId: number; amountFunded: number; sponsorshipTier: string }) => {
+  recordFunding: async (data: { eventId: number; sponsorId: number; amountFunded: number; sponsorshipTier?: string }) => {
     return await request<any>('/event-sponsors', {
       method: 'POST',
       body: JSON.stringify(data),
     });
   },
 
-  linkEventSponsor: async (data: { eventId: number; sponsorId: number; amountFunded: number; sponsorshipTier: string }) => {
+  linkEventSponsor: async (data: { eventId: number; sponsorId: number; amountFunded: number; sponsorshipTier?: string }) => {
     return await request<any>('/event-sponsors', {
       method: 'POST',
       body: JSON.stringify(data),
     });
+  },
+
+  resolveOrCreateByName: async (companyName: string, existingSponsors: Sponsor[] = []): Promise<Sponsor> => {
+    const normalized = companyName.trim();
+    const matchLocal = existingSponsors.find(
+      (s) => s.companyName.trim().toLowerCase() === normalized.toLowerCase()
+    );
+    if (matchLocal) return matchLocal;
+
+    try {
+      return await apiSponsors.create({ companyName: normalized });
+    } catch (err) {
+      const latest = await apiSponsors.getAll();
+      const matchRemote = latest.find(
+        (s) => s.companyName.trim().toLowerCase() === normalized.toLowerCase()
+      );
+      if (matchRemote) return matchRemote;
+      if (!isBackendAvailable) {
+        return { id: Date.now(), companyName: normalized };
+      }
+      throw err;
+    }
   }
 };
 

@@ -7,7 +7,6 @@ import {
   Club,
   ClubRanking,
   Sponsor,
-  SponsorshipTier,
   Department
 } from '../types';
 import {
@@ -30,6 +29,7 @@ import { EventDetailModal } from '../components/EventDetailModal';
 import { ProposeEventModal } from '../components/ProposeEventModal';
 import { EditEventModal } from '../components/EditEventModal';
 import { AdminBackground } from '../components/AdminBackground';
+import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import {
   LayoutGrid,
   Folder,
@@ -40,11 +40,9 @@ import {
   ShieldCheck,
   CheckCircle,
   Clock,
-  DollarSign,
   Trophy,
   Calendar,
   Users,
-  Search,
   PlusCircle,
   RefreshCw,
   Building2,
@@ -103,9 +101,8 @@ export const AdminDashboardPage: React.FC = () => {
   // Sponsorship form
   const [sponsorForm, setSponsorForm] = useState({
     eventId: '',
-    sponsorId: '',
+    sponsorName: '',
     amountFunded: 25000,
-    sponsorshipTier: 'PLATINUM' as SponsorshipTier,
   });
 
   // Ranking year and data (Automatically computed based on participants, sponsorship, feedback)
@@ -170,18 +167,24 @@ export const AdminDashboardPage: React.FC = () => {
 
   const handleRecordSponsorship = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!sponsorForm.eventId || !sponsorForm.sponsorId) {
-      toast.error('Please select both an event and a sponsor company.');
+    const trimmedSponsorName = sponsorForm.sponsorName.trim();
+    if (!sponsorForm.eventId || trimmedSponsorName.length < 2) {
+      toast.error('Please select an event and enter a sponsor organization name.');
+      return;
+    }
+    if (Number(sponsorForm.amountFunded) <= 0) {
+      toast.error('Amount funded must be greater than 0.');
       return;
     }
     try {
+      const resolvedSponsor = await apiSponsors.resolveOrCreateByName(trimmedSponsorName, sponsors);
       await apiSponsors.linkEventSponsor({
         eventId: Number(sponsorForm.eventId),
-        sponsorId: Number(sponsorForm.sponsorId),
+        sponsorId: resolvedSponsor.id,
         amountFunded: Number(sponsorForm.amountFunded),
-        sponsorshipTier: sponsorForm.sponsorshipTier,
       });
       toast.success('Sponsorship funds recorded to ledger!');
+      setSponsorForm((prev) => ({ ...prev, eventId: '', sponsorName: '' }));
       loadAll();
     } catch (err: any) {
       toast.error(err.message || 'Failed to record sponsorship');
@@ -505,95 +508,97 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         ) : (
           /* COLLAPSED MINI-RAIL GLASS VIEW */
-          <div className="w-[72px] flex flex-col justify-between h-full py-3 items-center">
-            {/* Top Logo & Expand button */}
-            <div className="pt-1 flex flex-col items-center gap-2">
-              <Link
-                to="/home"
-                className="w-8 h-8 rounded-[8px] bg-[var(--primary)] text-[var(--primary-contrast)] flex items-center justify-center shadow-[0_2px_8px_rgba(59,36,24,0.15)]"
-                title="ClubVerse IIUC Admin"
-              >
-                <Bookmark className="w-4 h-4" strokeWidth={1.5} />
-              </Link>
+          <div className="w-[72px] flex flex-col justify-between h-full py-4 items-center">
+            <div className="w-full flex flex-col items-center space-y-4">
+              {/* Top Logo & Expand button */}
+              <div className="pt-1 flex flex-col items-center gap-2.5">
+                <Link
+                  to="/home"
+                  className="w-8 h-8 rounded-[8px] bg-[var(--primary)] text-[var(--primary-contrast)] flex items-center justify-center shadow-[0_2px_8px_rgba(59,36,24,0.15)]"
+                  title="ClubVerse IIUC Admin"
+                >
+                  <Bookmark className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
 
-              {/* Expand Toggle button */}
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(true)}
-                className="w-6 h-6 rounded-full bg-white/40 hover:bg-white/70 dark:bg-white/10 dark:hover:bg-white/20 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-xs flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer"
-                title="Expand sidebar"
-              >
-                <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </button>
+                {/* Expand Toggle button */}
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  className="w-6 h-6 rounded-full bg-white/40 hover:bg-white/70 dark:bg-white/10 dark:hover:bg-white/20 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-xs flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] transition-all cursor-pointer"
+                  title="Expand sidebar"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                </button>
+              </div>
+
+              {/* Nav Icons Rail with Glass Tooltips */}
+              <nav className="space-y-2 pt-2 w-full flex flex-col items-center">
+                {/* Dashboard Icon */}
+                <div className="relative group flex justify-center w-full">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('DASHBOARD')}
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
+                      activeTab === 'DASHBOARD'
+                        ? 'sidebar-glass-item-active'
+                        : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
+                    }`}
+                  >
+                    <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                  <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
+                    <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
+                      {t('Dashboard')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Workspace Folder Icon */}
+                <div className="relative group flex justify-center w-full">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!isWorkspaceTab) setActiveTab('EVENTS_WORKSHOPS');
+                    }}
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer relative ${
+                      isWorkspaceTab
+                        ? 'sidebar-glass-item-active'
+                        : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
+                    }`}
+                  >
+                    <Folder className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                  <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
+                    <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
+                      {t('Workspace')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Profile Icon */}
+                <div className="relative group flex justify-center w-full">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('PROFILE')}
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
+                      activeTab === 'PROFILE'
+                        ? 'sidebar-glass-item-active'
+                        : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
+                    }`}
+                  >
+                    <UserIcon className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                  <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
+                    <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
+                      {t('Profile')}
+                    </span>
+                  </div>
+                </div>
+              </nav>
             </div>
 
-            {/* Nav Icons Rail with Glass Tooltips */}
-            <nav className="space-y-2 pt-2 w-full flex flex-col items-center">
-              {/* Dashboard Icon */}
-              <div className="relative group flex justify-center w-full">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('DASHBOARD')}
-                  className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
-                    activeTab === 'DASHBOARD'
-                      ? 'sidebar-glass-item-active'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                  }`}
-                >
-                  <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
-                </button>
-                <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
-                    {t('Dashboard')}
-                  </span>
-                </div>
-              </div>
-
-              {/* Workspace Folder Icon */}
-              <div className="relative group flex justify-center w-full">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!isWorkspaceTab) setActiveTab('EVENTS_WORKSHOPS');
-                  }}
-                  className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer relative ${
-                    isWorkspaceTab
-                      ? 'sidebar-glass-item-active'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                  }`}
-                >
-                  <Folder className="w-4 h-4" strokeWidth={1.5} />
-                </button>
-                <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
-                    {t('Workspace')}
-                  </span>
-                </div>
-              </div>
-
-              {/* Profile Icon */}
-              <div className="relative group flex justify-center w-full">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('PROFILE')}
-                  className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
-                    activeTab === 'PROFILE'
-                      ? 'sidebar-glass-item-active'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                  }`}
-                >
-                  <UserIcon className="w-4 h-4" strokeWidth={1.5} />
-                </button>
-                <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center pointer-events-none">
-                  <span className="backdrop-blur-md bg-white/90 dark:bg-[#121822]/95 text-[var(--text)] text-xs font-mono px-2.5 py-1 rounded-[6px] border border-white/60 dark:border-[#212B3B] shadow-md whitespace-nowrap">
-                    {t('Profile')}
-                  </span>
-                </div>
-              </div>
-            </nav>
-
             {/* Bottom Actions */}
-            <div className="space-y-1 flex flex-col items-center border-t border-white/40 dark:border-white/10 pt-2 w-full">
+            <div className="space-y-1 flex flex-col items-center border-t border-white/40 dark:border-white/10 pt-3 w-full">
               <button
                 type="button"
                 onClick={() => {
@@ -708,11 +713,11 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="admin-glass-card p-3.5 rounded-[6px] card-blue-shadow flex items-center gap-3">
                   <div className="w-8 h-8 rounded-[4px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center shrink-0">
-                    <DollarSign className="w-4 h-4" strokeWidth={1.5} />
+                    <span className="font-mono text-[11px] font-semibold leading-none" aria-hidden="true">TK</span>
                   </div>
                   <div>
                     <p className="font-mono text-xl font-semibold text-[var(--text)]">
-                      ${(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 210000).toLocaleString()}
+                      TK {(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 210000).toLocaleString()}
                     </p>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
                       {t('Sponsorships')}
@@ -835,11 +840,11 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="admin-glass-card p-3.5 rounded-[6px] card-blue-shadow flex items-center gap-3">
                   <div className="w-8 h-8 rounded-[4px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center shrink-0">
-                    <DollarSign className="w-4 h-4" strokeWidth={1.5} />
+                    <span className="font-mono text-[11px] font-semibold leading-none" aria-hidden="true">TK</span>
                   </div>
                   <div>
                     <p className="font-mono text-xl font-semibold text-[var(--text)]">
-                      ${(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 210000).toLocaleString()}
+                      TK {(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 210000).toLocaleString()}
                     </p>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">{t('Sponsorships')}</span>
                   </div>
@@ -854,23 +859,20 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 {/* Search & Filter Toolbar (Matching Reference Image) */}
-                <div className="admin-glass-card p-4 rounded-[6px] space-y-3 card-blue-shadow-static">
+                <div className="admin-glass-card p-4 rounded-[6px] space-y-3 card-blue-shadow-static relative z-20">
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
                     {/* Search Keywords */}
                     <div className="relative sm:col-span-2 lg:col-span-2">
                       <label className="block text-[11px] font-medium text-[var(--text)] mb-1">
                         {t('Search Keywords')}
                       </label>
-                      <div className="relative">
-                        <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-2.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
-                        <input
-                          type="text"
-                          placeholder={t('Search by title, speaker, keyword...')}
-                          value={eventSearch}
-                          onChange={(e) => setEventSearch(e.target.value)}
-                          className="w-full pl-8 pr-3 py-1.5 text-xs font-sans text-[var(--text)] placeholder:text-[var(--muted)]"
-                        />
-                      </div>
+                      <SearchAutocomplete
+                        value={eventSearch}
+                        onChange={setEventSearch}
+                        clubs={clubs}
+                        events={events}
+                        placeholder={t('Search by title, speaker, keyword...')}
+                      />
                     </div>
 
                     {/* Academic Department */}
@@ -1080,23 +1082,18 @@ export const AdminDashboardPage: React.FC = () => {
                     <label className="block text-xs font-medium text-[var(--text)] mb-1">
                       {t('Sponsor Organization')}
                     </label>
-                    <select
-                      value={sponsorForm.sponsorId}
-                      onChange={(e) => setFormSafe(setSponsorForm, 'sponsorId', e.target.value)}
+                    <input
+                      type="text"
+                      placeholder={t('Enter sponsor organization name...')}
+                      value={sponsorForm.sponsorName}
+                      onChange={(e) => setFormSafe(setSponsorForm, 'sponsorName', e.target.value)}
                       className="w-full px-2.5 py-1.5 text-xs"
-                    >
-                      <option value="">{t('Select Sponsor...')}</option>
-                      {sponsors.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.companyName}
-                        </option>
-                      ))}
-                    </select>
+                    />
                   </div>
 
-                  <div>
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-medium text-[var(--text)] mb-1">
-                      {t('Amount Funded ($)')}
+                      {t('Amount Funded (TK)')}
                     </label>
                     <input
                       type="number"
@@ -1104,22 +1101,6 @@ export const AdminDashboardPage: React.FC = () => {
                       onChange={(e) => setFormSafe(setSponsorForm, 'amountFunded', Number(e.target.value))}
                       className="w-full px-2.5 py-1.5 text-xs font-mono"
                     />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[var(--text)] mb-1">
-                      {t('Tier')}
-                    </label>
-                    <select
-                      value={sponsorForm.sponsorshipTier}
-                      onChange={(e) => setFormSafe(setSponsorForm, 'sponsorshipTier', e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-xs font-mono"
-                    >
-                      <option value="PLATINUM">{t('Platinum Tier')}</option>
-                      <option value="GOLD">{t('Gold Tier')}</option>
-                      <option value="SILVER">{t('Silver Tier')}</option>
-                      <option value="BRONZE">{t('Bronze Tier')}</option>
-                    </select>
                   </div>
 
                   <div className="sm:col-span-2 pt-1">

@@ -7,7 +7,6 @@ import {
   Trophy,
   Calendar,
   Building2,
-  DollarSign,
   Star
 } from 'lucide-react';
 

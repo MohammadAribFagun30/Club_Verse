@@ -107,14 +107,9 @@ const bnTranslations: Record<string, string> = {
   'Target Event': 'টার্গেট ইভেন্ট',
   'Select Event...': 'ইভেন্ট নির্বাচন করুন...',
   'Sponsor Organization': 'স্পনসর প্রতিষ্ঠান',
-  'Select Sponsor...': 'স্পনসর নির্বাচন করুন...',
-  'Amount Funded ($)': 'অর্থায়নের পরিমাণ ($)',
-  'Tier': 'টিয়ার',
+  'Enter sponsor organization name...': 'স্পনসর প্রতিষ্ঠানের নাম লিখুন...',
+  'Amount Funded (TK)': 'অর্থায়নের পরিমাণ (টাকা)',
   'Record Funds to Ledger': 'লেজারে ফান্ড রেকর্ড করুন',
-  'Platinum Tier': 'প্লাটিনাম টিয়ার',
-  'Gold Tier': 'গোল্ড টিয়ার',
-  'Silver Tier': 'সিলভার টিয়ার',
-  'Bronze Tier': 'ব্রোঞ্জ টিয়ার',
 
   // Clubs & Rankings
   'IIUC 3-Factor Normalization Algorithm': 'আইআইইউসি ৩-ফ্যাক্টর নরমালাইজেশন অ্যালগরিদম',

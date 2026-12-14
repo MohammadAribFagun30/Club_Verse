@@ -5,7 +5,7 @@ import { apiClubs, apiVenues, apiEvents, apiSponsors } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
-import { X, Mic, PlusCircle, Bookmark, DollarSign } from 'lucide-react';
+import { X, Mic, PlusCircle, Bookmark } from 'lucide-react';
 
 interface ProposeEventModalProps {
   onClose: () => void;
@@ -57,9 +57,8 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
   });
 
   const [sponsorForm, setSponsorForm] = useState({
-    sponsorId: '',
+    sponsorName: '',
     amountFunded: '',
-    sponsorshipTier: 'PLATINUM',
   });
 
   useEffect(() => {
@@ -103,24 +102,33 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
         };
       }
 
-      if (sponsorForm.sponsorId && Number(sponsorForm.amountFunded) > 0) {
+      const trimmedSponsorName = sponsorForm.sponsorName.trim();
+      const parsedAmount = Number(sponsorForm.amountFunded);
+      if (trimmedSponsorName && trimmedSponsorName.length < 2) {
+        toast.error('Sponsor organization name must be at least 2 characters.');
+        setSubmitting(false);
+        return;
+      }
+
+      let resolvedSponsorId: number | undefined;
+      if (trimmedSponsorName && parsedAmount > 0) {
+        const resolvedSponsor = await apiSponsors.resolveOrCreateByName(trimmedSponsorName, sponsors);
+        resolvedSponsorId = resolvedSponsor.id;
         payload.sponsorship = {
-          sponsorId: Number(sponsorForm.sponsorId),
-          amountFunded: Number(sponsorForm.amountFunded),
-          sponsorshipTier: sponsorForm.sponsorshipTier,
+          sponsorId: resolvedSponsorId,
+          amountFunded: parsedAmount,
         };
       }
 
       const createdEvent: any = await apiEvents.create(payload);
 
       // In case backend didn't link atomically or using mock fallback, record explicitly as well
-      if (sponsorForm.sponsorId && Number(sponsorForm.amountFunded) > 0 && createdEvent?.id) {
+      if (resolvedSponsorId && parsedAmount > 0 && createdEvent?.id) {
         try {
           await apiSponsors.linkEventSponsor({
             eventId: createdEvent.id,
-            sponsorId: Number(sponsorForm.sponsorId),
-            amountFunded: Number(sponsorForm.amountFunded),
-            sponsorshipTier: sponsorForm.sponsorshipTier,
+            sponsorId: resolvedSponsorId,
+            amountFunded: parsedAmount,
           });
         } catch {
           // Handled or already attached
@@ -361,7 +369,7 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
           {/* Record Corporate Sponsorship (Matching Reference Pic) */}
           <div className="space-y-3 bg-[var(--surface-alt)] p-3.5 rounded-[6px] border border-[var(--border)] card-blue-shadow-static">
             <div className="flex items-center gap-2">
-              <DollarSign className="w-4 h-4 text-[var(--primary)]" strokeWidth={1.5} />
+              <span className="font-mono text-xs font-semibold text-[var(--primary)] leading-none shrink-0" aria-hidden="true">TK</span>
               <div>
                 <h3 className="font-heading font-semibold text-xs text-[var(--text)]">
                   {t('Record Corporate Sponsorship')}
@@ -377,23 +385,18 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
                 <label className="block text-[11px] font-medium text-[var(--text)] mb-1">
                   {t('Sponsor Organization')}
                 </label>
-                <select
-                  value={sponsorForm.sponsorId}
-                  onChange={(e) => setSponsorForm({ ...sponsorForm, sponsorId: e.target.value })}
+                <input
+                  type="text"
+                  placeholder={t('Enter sponsor organization name...')}
+                  value={sponsorForm.sponsorName}
+                  onChange={(e) => setSponsorForm({ ...sponsorForm, sponsorName: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] rounded-[4px]"
-                >
-                  <option value="">{t('Select Sponsor...')}</option>
-                  {sponsors.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.companyName}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <div>
                 <label className="block text-[11px] font-medium text-[var(--text)] mb-1">
-                  {t('Amount Funded ($)')}
+                  {t('Amount Funded (TK)')}
                 </label>
                 <input
                   type="number"
@@ -403,22 +406,6 @@ export const ProposeEventModal: React.FC<ProposeEventModalProps> = ({ onClose, o
                   onChange={(e) => setSponsorForm({ ...sponsorForm, amountFunded: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs font-mono text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] rounded-[4px]"
                 />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="block text-[11px] font-medium text-[var(--text)] mb-1">
-                  {t('Tier')}
-                </label>
-                <select
-                  value={sponsorForm.sponsorshipTier}
-                  onChange={(e) => setSponsorForm({ ...sponsorForm, sponsorshipTier: e.target.value })}
-                  className="w-full px-2.5 py-1.5 text-xs font-mono text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] rounded-[4px]"
-                >
-                  <option value="PLATINUM">{t('Platinum Tier')}</option>
-                  <option value="GOLD">{t('Gold Tier')}</option>
-                  <option value="SILVER">{t('Silver Tier')}</option>
-                  <option value="BRONZE">{t('Bronze Tier')}</option>
-                </select>
               </div>
             </div>
           </div>

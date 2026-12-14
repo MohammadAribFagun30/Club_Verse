@@ -13,7 +13,6 @@ import {
   Compass,
   Trophy,
   Users,
-  DollarSign,
   PlusCircle,
   ChevronRight
 } from 'lucide-react';
@@ -135,11 +134,11 @@ export const HomePage: React.FC = () => {
 
         <div className="bg-[var(--surface)] p-3.5 rounded-[6px] border border-[var(--border)] flex items-center gap-3">
           <div className="w-8 h-8 rounded-[4px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center shrink-0">
-            <DollarSign className="w-4 h-4" strokeWidth={1.5} />
+            <span className="font-mono text-[11px] font-semibold leading-none" aria-hidden="true">TK</span>
           </div>
           <div>
             <p className="font-mono text-xl font-semibold text-[var(--text)]">
-              ${(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 325000).toLocaleString()}
+              TK {(stats?.totalSponsorship ? Number(stats.totalSponsorship) : 325000).toLocaleString()}
             </p>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">{t('Sponsorships')}</span>
           </div>

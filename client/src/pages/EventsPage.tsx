@@ -8,7 +8,8 @@ import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { EditEventModal } from '../components/EditEventModal';
-import { Calendar, CheckCircle2, Search, X } from 'lucide-react';
+import { SearchAutocomplete } from '../components/SearchAutocomplete';
+import { Calendar, CheckCircle2, X } from 'lucide-react';
 
 export const EventsPage: React.FC = () => {
   const { isAdmin, isAuthenticated } = useAuth();
@@ -202,23 +203,20 @@ export const EventsPage: React.FC = () => {
       )}
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-[var(--surface)] p-4 rounded-[6px] border border-[var(--border)] shadow-sm space-y-3">
+      <div className="bg-[var(--surface)] p-4 rounded-[6px] border border-[var(--border)] shadow-sm space-y-3 relative z-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           {/* Search Keywords */}
           <div className="relative sm:col-span-2 lg:col-span-2">
             <label className="block text-[11px] font-medium text-[var(--text)] mb-1">
               {t('Search Keywords')}
             </label>
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-2.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
-              <input
-                type="text"
-                placeholder={t('Search by title, speaker, keyword...')}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs font-sans text-[var(--text)] placeholder:text-[var(--muted)]"
-              />
-            </div>
+            <SearchAutocomplete
+              value={search}
+              onChange={setSearch}
+              clubs={clubs}
+              events={events}
+              placeholder={t('Search by title, speaker, keyword...')}
+            />
           </div>
 
           {/* Academic Department */}
