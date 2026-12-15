@@ -163,10 +163,17 @@ const update = async (user: CurrentUser, id: number, data: UpdateEventPayload) =
   return event;
 };
 
+const isCompletedOrPast = (event: { status: EventStatus; endTime: Date; startTime: Date }) =>
+  event.status === EventStatus.COMPLETED ||
+  new Date(event.endTime || event.startTime).getTime() <= Date.now();
+
 // Admin approves / rejects / completes / cancels an event.
 const updateStatus = async (adminId: number, id: number, status: EventStatus) => {
   const existing = await prisma.event.findUnique({ where: { id } });
   if (!existing) throw new AppError("Event not found", httpStatus.NOT_FOUND);
+  if (status === EventStatus.CANCELLED && isCompletedOrPast(existing)) {
+    throw new AppError("Completed events cannot be cancelled", httpStatus.BAD_REQUEST);
+  }
 
   const event = await prisma.event.update({
     where: { id },
@@ -210,6 +217,9 @@ const updateStatus = async (adminId: number, id: number, status: EventStatus) =>
 const remove = async (adminId: number, id: number) => {
   const existing = await prisma.event.findUnique({ where: { id } });
   if (!existing) throw new AppError("Event not found", httpStatus.NOT_FOUND);
+  if (isCompletedOrPast(existing)) {
+    throw new AppError("Completed events cannot be cancelled or deleted", httpStatus.BAD_REQUEST);
+  }
   await prisma.event.delete({ where: { id } });
   await createAuditLog(adminId, "EVENT_DELETED", "events", id);
 };

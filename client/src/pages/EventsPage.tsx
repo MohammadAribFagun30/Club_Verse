@@ -80,6 +80,16 @@ export const EventsPage: React.FC = () => {
     }
   };
 
+  const handleApproveEvent = async (event: EventItem) => {
+    try {
+      await apiEvents.updateStatus(event.id, 'APPROVED');
+      toast.success(`"${event.title}" approved!`);
+      loadData();
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to approve event');
+    }
+  };
+
   const matchesCommonFilters = (ev: EventItem) => {
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -142,6 +152,20 @@ export const EventsPage: React.FC = () => {
   const availableClubs = selectedDepartment
     ? clubs.filter((c) => String(c.departmentId) === selectedDepartment)
     : clubs;
+
+  const searchableEvents = events.filter((ev) => {
+    const eventEnd = new Date(ev.endTime || ev.startTime);
+    const isPast = eventEnd.getTime() <= now.getTime();
+    if (!isAdmin) {
+      return ev.status === 'APPROVED' && !isPast;
+    }
+    if (activeTab === 'COMPLETED') {
+      return ev.status === 'COMPLETED' || isPast;
+    }
+    return ev.status !== 'COMPLETED' && ev.status !== 'CANCELLED' && ev.status !== 'REJECTED' && !isPast;
+  });
+
+  const searchableClubs = clubs.filter((c) => searchableEvents.some((ev) => ev.clubId === c.id));
 
   const eventTypes = ['ALL', 'WORKSHOP', 'HACKATHON', 'SEMINAR', 'COMPETITION', 'SOCIAL'];
   const hasActiveFilters = Boolean(
@@ -215,8 +239,8 @@ export const EventsPage: React.FC = () => {
             <SearchAutocomplete
               value={search}
               onChange={setSearch}
-              clubs={clubs}
-              events={events}
+              clubs={searchableClubs}
+              events={searchableEvents}
               placeholder={t('Search by title, speaker, keyword...')}
             />
           </div>
@@ -360,6 +384,7 @@ export const EventsPage: React.FC = () => {
                       onSelect={setSelectedEvent}
                       onRegister={isAdmin ? undefined : handleRegister}
                       onEdit={isAdmin ? setEditingEvent : undefined}
+                      onApprove={isAdmin ? handleApproveEvent : undefined}
                       onCancel={isAdmin ? setCancellingEvent : undefined}
                     />
                   ))}
@@ -402,6 +427,7 @@ export const EventsPage: React.FC = () => {
                       onSelect={setSelectedEvent}
                       onRegister={isAdmin ? undefined : handleRegister}
                       onEdit={isAdmin ? setEditingEvent : undefined}
+                      onApprove={isAdmin ? handleApproveEvent : undefined}
                       onCancel={isAdmin ? setCancellingEvent : undefined}
                     />
                   ))}
@@ -420,6 +446,7 @@ export const EventsPage: React.FC = () => {
           onClose={() => setSelectedEvent(null)}
           onRegister={isAdmin ? undefined : handleRegister}
           onEdit={isAdmin ? setEditingEvent : undefined}
+          onApprove={isAdmin ? handleApproveEvent : undefined}
         />
       )}
 

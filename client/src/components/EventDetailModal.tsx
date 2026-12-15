@@ -13,6 +13,7 @@ import {
   Ticket,
   Star,
   Check,
+  CheckCircle2,
   Edit3
 } from 'lucide-react';
 
@@ -21,6 +22,7 @@ interface EventDetailModalProps {
   onClose: () => void;
   onRegister?: (event: EventItem) => void;
   onEdit?: (event: EventItem) => void;
+  onApprove?: (event: EventItem) => void;
   isRegistered?: boolean;
 }
 
@@ -29,10 +31,11 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   onClose,
   onRegister,
   onEdit,
+  onApprove,
   isRegistered = false,
 }) => {
   const { isAdmin } = useAuth();
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
 
   React.useEffect(() => {
     if (!event) return;
@@ -197,17 +200,34 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
             {t('Close')}
           </button>
 
-          {isAdmin && onEdit ? (
-            <button
-              onClick={() => {
-                onClose();
-                onEdit(event);
-              }}
-              className="btn-primary flex items-center gap-1.5 text-xs py-2 px-3.5"
-            >
-              <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span>{t('Edit Event', 'Edit Event')}</span>
-            </button>
+          {isAdmin && (onEdit || onApprove) ? (
+            <div className="flex items-center gap-2">
+              {event.status === 'PENDING' && !isPast && onApprove && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onApprove(event);
+                    onClose();
+                  }}
+                  className="btn-approve-hover flex items-center gap-1.5 text-xs py-2 px-3.5 rounded-[4px] font-medium border border-[var(--status-approved-text)]/35 bg-[var(--status-approved-bg)] text-[var(--status-approved-text)] cursor-pointer"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>{isBn ? 'অনুমোদন করুন' : 'Approve'}</span>
+                </button>
+              )}
+              {onEdit && (
+                <button
+                  onClick={() => {
+                    onClose();
+                    onEdit(event);
+                  }}
+                  className="btn-primary flex items-center gap-1.5 text-xs py-2 px-3.5"
+                >
+                  <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>{t('Edit Event', 'Edit Event')}</span>
+                </button>
+              )}
+            </div>
           ) : isCompleted ? (
             <span className="px-3.5 py-1.5 rounded-[4px] bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] text-xs font-mono font-medium select-none">
               {t('Closed')}

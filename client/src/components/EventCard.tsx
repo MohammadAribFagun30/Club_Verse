@@ -1,7 +1,7 @@
 import React from 'react';
 import { EventItem } from '../types';
 import { StatusBadge, TypeBadge } from './Badge';
-import { Calendar, Check, Edit3, XCircle } from 'lucide-react';
+import { Calendar, Check, CheckCircle2, Edit3, XCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -10,6 +10,7 @@ interface EventCardProps {
   onSelect: (event: EventItem) => void;
   onRegister?: (event: EventItem) => void;
   onEdit?: (event: EventItem) => void;
+  onApprove?: (event: EventItem) => void;
   onCancel?: (event: EventItem) => void;
   isRegistered?: boolean;
 }
@@ -19,6 +20,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   onSelect,
   onRegister,
   onEdit,
+  onApprove,
   onCancel,
   isRegistered = false,
 }) => {
@@ -43,6 +45,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   const isCompleted = event.status === 'COMPLETED';
   const isClosed = isCompleted || isPast || event.status === 'CANCELLED' || event.status === 'REJECTED';
   const effectiveStatus = (event.status === 'APPROVED' && isPast) ? 'COMPLETED' : event.status;
+  const canAdminCancel = Boolean(isAdmin && onCancel && !isClosed);
 
   return (
     <div className="card-hover-lift bg-[var(--surface)] rounded-[8px] border border-[var(--border)] flex flex-col justify-between overflow-hidden">
@@ -73,18 +76,30 @@ export const EventCard: React.FC<EventCardProps> = ({
         </div>
       </div>
 
+      {/* Admin Quick Approve Banner for Pending Events */}
+      {isAdmin && onApprove && event.status === 'PENDING' && !isClosed && (
+        <div className="px-5 pb-3">
+          <button
+            type="button"
+            onClick={() => onApprove(event)}
+            className="btn-approve-hover w-full text-xs py-1.5 px-3 rounded-[6px] font-medium border border-[var(--status-approved-text)]/35 bg-[var(--status-approved-bg)] text-[var(--status-approved-text)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+            <span>{isBn ? 'ইভেন্ট অনুমোদন করুন' : 'Approve Event'}</span>
+          </button>
+        </div>
+      )}
+
       {/* Action Buttons */}
       <div
-        className={`px-5 py-3 bg-[var(--surface-alt)]/50 border-t border-[var(--border)] ${
-          isAdmin && onCancel ? 'flex items-center gap-2' : 'grid grid-cols-2 gap-2.5'
-        }`}
+        className={`px-5 py-3 bg-[var(--surface-alt)]/50 border-t border-[var(--border)] ${canAdminCancel ? 'flex items-center gap-2' : 'grid grid-cols-2 gap-2.5'
+          }`}
       >
         <button
           type="button"
           onClick={() => onSelect(event)}
-          className={`btn-secondary text-xs py-2 px-2.5 text-center truncate rounded-[6px] ${
-            isAdmin && onCancel ? 'flex-1 min-w-0' : 'w-full'
-          }`}
+          className={`btn-secondary text-xs py-2 px-2.5 text-center truncate rounded-[6px] ${canAdminCancel ? 'flex-1 min-w-0' : 'w-full'
+            }`}
         >
           {t('Details')}
         </button>
@@ -93,9 +108,7 @@ export const EventCard: React.FC<EventCardProps> = ({
           <button
             type="button"
             disabled
-            className={`text-xs py-2 px-2.5 text-center truncate rounded-[6px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none ${
-              isAdmin && onCancel ? 'flex-1 min-w-0' : 'w-full'
-            }`}
+            className="text-xs py-2 px-2.5 w-full text-center truncate rounded-[6px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none"
           >
             {t('Closed')}
           </button>
@@ -120,9 +133,8 @@ export const EventCard: React.FC<EventCardProps> = ({
           <button
             type="button"
             onClick={() => (onEdit ? onEdit(event) : onSelect(event))}
-            className={`btn-primary text-xs py-2 px-2.5 text-center truncate rounded-[6px] font-medium flex items-center justify-center gap-1.5 cursor-pointer ${
-              onCancel ? 'flex-1 min-w-0' : 'w-full'
-            }`}
+            className={`btn-primary text-xs py-2 px-2.5 text-center truncate rounded-[6px] font-medium flex items-center justify-center gap-1.5 cursor-pointer ${canAdminCancel ? 'flex-1 min-w-0' : 'w-full'
+              }`}
           >
             <Edit3 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
             <span className="truncate">{t('Edit', 'Edit')}</span>
@@ -137,7 +149,7 @@ export const EventCard: React.FC<EventCardProps> = ({
           </button>
         )}
 
-        {isAdmin && onCancel && (
+        {canAdminCancel && onCancel && (
           <button
             type="button"
             onClick={() => onCancel(event)}

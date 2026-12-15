@@ -249,6 +249,16 @@ export const AdminDashboardPage: React.FC = () => {
     return ev.status === 'COMPLETED' || isPast;
   }).sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime());
 
+  const activeSearchableEvents = events.filter((ev) => {
+    const eventEnd = new Date(ev.endTime || ev.startTime);
+    const isPast = eventEnd.getTime() <= now.getTime();
+    return ev.status !== 'COMPLETED' && ev.status !== 'CANCELLED' && ev.status !== 'REJECTED' && !isPast;
+  });
+
+  const activeSearchableClubs = clubs.filter((c) =>
+    activeSearchableEvents.some((ev) => ev.clubId === c.id)
+  );
+
   const sortedEvents = [...filteredEvents].sort((a, b) => {
     if (eventSortBy === 'RECENT') {
       const timeB = new Date(b.createdAt || 0).getTime();
@@ -321,9 +331,8 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* LEFT SIDEBAR - Fixed to viewport so it never scrolls away */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 h-screen sidebar-glass flex flex-col justify-between transition-all shrink-0 overflow-y-auto overflow-x-hidden ${
-          sidebarOpenMobile ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'
-        } ${sidebarOpen ? 'w-64' : 'w-[72px]'}`}
+        className={`fixed top-0 bottom-0 left-0 z-50 h-screen sidebar-glass flex flex-col justify-between transition-all shrink-0 overflow-y-auto overflow-x-hidden ${sidebarOpenMobile ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'
+          } ${sidebarOpen ? 'w-64' : 'w-[72px]'}`}
       >
         {sidebarOpen ? (
           /* EXPANDED FULL GLASS SIDEBAR VIEW */
@@ -374,11 +383,10 @@ export const AdminDashboardPage: React.FC = () => {
                     setActiveTab('DASHBOARD');
                     setSidebarOpenMobile(false);
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium transition-all cursor-pointer ${
-                    activeTab === 'DASHBOARD'
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium transition-all cursor-pointer ${activeTab === 'DASHBOARD'
                       ? 'sidebar-glass-item-active font-semibold'
                       : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                  }`}
+                    }`}
                 >
                   <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
                   <span>{t('Dashboard')}</span>
@@ -410,11 +418,10 @@ export const AdminDashboardPage: React.FC = () => {
                           setActiveTab('EVENTS_WORKSHOPS');
                           setSidebarOpenMobile(false);
                         }}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${
-                          activeTab === 'EVENTS_WORKSHOPS'
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${activeTab === 'EVENTS_WORKSHOPS'
                             ? 'sidebar-glass-item-active font-semibold'
                             : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/20 dark:hover:bg-white/5 border border-transparent'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-2">
                           <Compass className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -428,11 +435,10 @@ export const AdminDashboardPage: React.FC = () => {
                           setActiveTab('COMPLETED_EVENTS');
                           setSidebarOpenMobile(false);
                         }}
-                        className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${
-                          activeTab === 'COMPLETED_EVENTS'
+                        className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${activeTab === 'COMPLETED_EVENTS'
                             ? 'sidebar-glass-item-active font-semibold'
                             : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/20 dark:hover:bg-white/5 border border-transparent'
-                        }`}
+                          }`}
                       >
                         <CheckCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>{t('Completed Events')}</span>
@@ -444,11 +450,10 @@ export const AdminDashboardPage: React.FC = () => {
                           setActiveTab('CLUBS_RANKINGS');
                           setSidebarOpenMobile(false);
                         }}
-                        className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${
-                          activeTab === 'CLUBS_RANKINGS'
+                        className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-xs transition-all cursor-pointer ${activeTab === 'CLUBS_RANKINGS'
                             ? 'sidebar-glass-item-active font-semibold'
                             : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/20 dark:hover:bg-white/5 border border-transparent'
-                        }`}
+                          }`}
                       >
                         <Trophy className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>{t('Clubs & Rankings')}</span>
@@ -464,11 +469,10 @@ export const AdminDashboardPage: React.FC = () => {
                     setActiveTab('PROFILE');
                     setSidebarOpenMobile(false);
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium transition-all cursor-pointer ${
-                    activeTab === 'PROFILE'
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium transition-all cursor-pointer ${activeTab === 'PROFILE'
                       ? 'sidebar-glass-item-active font-semibold'
                       : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                  }`}
+                    }`}
                 >
                   <UserIcon className="w-4 h-4" strokeWidth={1.5} />
                   <span>{t('Profile')}</span>
@@ -540,11 +544,10 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveTab('DASHBOARD')}
-                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
-                      activeTab === 'DASHBOARD'
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${activeTab === 'DASHBOARD'
                         ? 'sidebar-glass-item-active'
                         : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                    }`}
+                      }`}
                   >
                     <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
                   </button>
@@ -562,11 +565,10 @@ export const AdminDashboardPage: React.FC = () => {
                     onClick={() => {
                       if (!isWorkspaceTab) setActiveTab('EVENTS_WORKSHOPS');
                     }}
-                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer relative ${
-                      isWorkspaceTab
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer relative ${isWorkspaceTab
                         ? 'sidebar-glass-item-active'
                         : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                    }`}
+                      }`}
                   >
                     <Folder className="w-4 h-4" strokeWidth={1.5} />
                   </button>
@@ -582,11 +584,10 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveTab('PROFILE')}
-                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${
-                      activeTab === 'PROFILE'
+                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-all cursor-pointer ${activeTab === 'PROFILE'
                         ? 'sidebar-glass-item-active'
                         : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/25 dark:hover:bg-white/5 border border-transparent'
-                    }`}
+                      }`}
                   >
                     <UserIcon className="w-4 h-4" strokeWidth={1.5} />
                   </button>
@@ -619,9 +620,8 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* MAIN CONTENT AREA */}
       <div
-        className={`flex-1 flex flex-col min-w-0 transition-[margin] duration-200 ${
-          sidebarOpen ? 'lg:ml-64' : 'lg:ml-[72px]'
-        }`}
+        className={`flex-1 flex flex-col min-w-0 transition-[margin] duration-200 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-[72px]'
+          }`}
       >
         {/* TOP BAR - Frosted Glass */}
         <header className="sticky top-0 z-30 h-14 backdrop-blur-xl bg-white/65 dark:bg-white/[0.04] border-b border-white/60 dark:border-white/15 flex items-center justify-between gap-4 px-4 sm:px-6">
@@ -871,8 +871,8 @@ export const AdminDashboardPage: React.FC = () => {
                       <SearchAutocomplete
                         value={eventSearch}
                         onChange={setEventSearch}
-                        clubs={clubs}
-                        events={events}
+                        clubs={activeSearchableClubs}
+                        events={activeSearchableEvents}
                         placeholder={t('Search by title, speaker, keyword...')}
                       />
                     </div>
@@ -946,11 +946,10 @@ export const AdminDashboardPage: React.FC = () => {
                         key={tName}
                         type="button"
                         onClick={() => setSelectedType(tName)}
-                        className={`px-2.5 py-1 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${
-                          selectedType === tName
+                        className={`px-2.5 py-1 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${selectedType === tName
                             ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                             : 'bg-[var(--surface-alt)] text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)]'
-                        }`}
+                          }`}
                       >
                         {tName}
                       </button>
@@ -1004,6 +1003,7 @@ export const AdminDashboardPage: React.FC = () => {
                       event={event}
                       onSelect={setSelectedEvent}
                       onEdit={setEditingEvent}
+                      onApprove={(ev) => handleUpdateStatus(ev.id, 'APPROVED')}
                       onCancel={setCancellingEvent}
                     />
                   ))}
@@ -1046,7 +1046,6 @@ export const AdminDashboardPage: React.FC = () => {
                         event={event}
                         onSelect={setSelectedEvent}
                         onEdit={setEditingEvent}
-                        onCancel={setCancellingEvent}
                       />
                     ))}
                   </div>
@@ -1142,11 +1141,10 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setClubTab('RANKINGS')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${
-                      clubTab === 'RANKINGS'
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${clubTab === 'RANKINGS'
                         ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
-                    }`}
+                      }`}
                   >
                     <Trophy className="w-3.5 h-3.5" strokeWidth={1.5} />
                     {t('Annual Leaderboard')}
@@ -1154,11 +1152,10 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setClubTab('DIRECTORY')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${
-                      clubTab === 'DIRECTORY'
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono transition-colors cursor-pointer ${clubTab === 'DIRECTORY'
                         ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
-                    }`}
+                      }`}
                   >
                     <Building2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     {t('Club Directory')}
@@ -1189,11 +1186,10 @@ export const AdminDashboardPage: React.FC = () => {
                           key={yr}
                           type="button"
                           onClick={() => setRankingYear(yr)}
-                          className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
-                            rankingYear === yr
+                          className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${rankingYear === yr
                               ? 'bg-[var(--primary)] text-[var(--primary-contrast)] font-medium'
                               : 'text-[var(--muted)] hover:text-[var(--text)]'
-                          }`}
+                            }`}
                         >
                           {yr}
                         </button>
@@ -1343,6 +1339,7 @@ export const AdminDashboardPage: React.FC = () => {
           event={selectedEvent}
           onClose={() => setSelectedEvent(null)}
           onEdit={setEditingEvent}
+          onApprove={(ev) => handleUpdateStatus(ev.id, 'APPROVED')}
         />
       )}
       {editingEvent && (

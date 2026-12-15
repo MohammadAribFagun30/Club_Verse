@@ -72,6 +72,16 @@ export const HomePage: React.FC = () => {
     }
   };
 
+  const handleApproveEvent = async (event: EventItem) => {
+    try {
+      await apiEvents.updateStatus(event.id, 'APPROVED');
+      toast.success(`"${event.title}" approved!`);
+      loadData();
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to approve event');
+    }
+  };
+
   return (
     <div className="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-8 space-y-10">
       {/* Institutional Left-Aligned Header */}
@@ -171,6 +181,7 @@ export const HomePage: React.FC = () => {
               onSelect={setSelectedEvent}
               onRegister={isAdmin ? undefined : handleRegister}
               onEdit={isAdmin ? setEditingEvent : undefined}
+              onApprove={isAdmin ? handleApproveEvent : undefined}
               onCancel={isAdmin ? setCancellingEvent : undefined}
             />
           ))}
@@ -293,6 +304,7 @@ export const HomePage: React.FC = () => {
           onClose={() => setSelectedEvent(null)}
           onRegister={isAdmin ? undefined : handleRegister}
           onEdit={isAdmin ? setEditingEvent : undefined}
+          onApprove={isAdmin ? handleApproveEvent : undefined}
         />
       )}
 
