@@ -7,6 +7,7 @@ import { EventDetailModal } from '../components/EventDetailModal';
 import { ProposeEventModal } from '../components/ProposeEventModal';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { EditEventModal } from '../components/EditEventModal';
+import { CancelEventModal } from '../components/CancelEventModal';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import {
@@ -30,6 +31,7 @@ export const HomePage: React.FC = () => {
 
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
+  const [cancellingEvent, setCancellingEvent] = useState<EventItem | null>(null);
   const [proposeModalOpen, setProposeModalOpen] = useState(false);
   const [ticketModalData, setTicketModalData] = useState<any | null>(null);
 
@@ -169,6 +171,7 @@ export const HomePage: React.FC = () => {
               onSelect={setSelectedEvent}
               onRegister={isAdmin ? undefined : handleRegister}
               onEdit={isAdmin ? setEditingEvent : undefined}
+              onCancel={isAdmin ? setCancellingEvent : undefined}
             />
           ))}
         </div>
@@ -298,6 +301,17 @@ export const HomePage: React.FC = () => {
           event={editingEvent}
           onClose={() => setEditingEvent(null)}
           onSuccess={loadData}
+        />
+      )}
+
+      {cancellingEvent && (
+        <CancelEventModal
+          event={cancellingEvent}
+          onClose={() => setCancellingEvent(null)}
+          onSuccess={(deletedId) => {
+            setUpcomingEvents((prev) => prev.filter((ev) => ev.id !== deletedId));
+            loadData();
+          }}
         />
       )}
 

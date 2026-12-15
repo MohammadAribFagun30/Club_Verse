@@ -28,6 +28,7 @@ import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { ProposeEventModal } from '../components/ProposeEventModal';
 import { EditEventModal } from '../components/EditEventModal';
+import { CancelEventModal } from '../components/CancelEventModal';
 import { AdminBackground } from '../components/AdminBackground';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import {
@@ -88,6 +89,7 @@ export const AdminDashboardPage: React.FC = () => {
   // Modals
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
+  const [cancellingEvent, setCancellingEvent] = useState<EventItem | null>(null);
   const [proposeModalOpen, setProposeModalOpen] = useState<boolean>(false);
 
   // Events & Workshops Advanced Search/Filter Toolbar
@@ -1002,6 +1004,7 @@ export const AdminDashboardPage: React.FC = () => {
                       event={event}
                       onSelect={setSelectedEvent}
                       onEdit={setEditingEvent}
+                      onCancel={setCancellingEvent}
                     />
                   ))}
                 </div>
@@ -1043,6 +1046,7 @@ export const AdminDashboardPage: React.FC = () => {
                         event={event}
                         onSelect={setSelectedEvent}
                         onEdit={setEditingEvent}
+                        onCancel={setCancellingEvent}
                       />
                     ))}
                   </div>
@@ -1346,6 +1350,16 @@ export const AdminDashboardPage: React.FC = () => {
           event={editingEvent}
           onClose={() => setEditingEvent(null)}
           onSuccess={loadAll}
+        />
+      )}
+      {cancellingEvent && (
+        <CancelEventModal
+          event={cancellingEvent}
+          onClose={() => setCancellingEvent(null)}
+          onSuccess={(deletedId) => {
+            setEvents((prev) => prev.filter((ev) => ev.id !== deletedId));
+            loadAll();
+          }}
         />
       )}
       {proposeModalOpen && (

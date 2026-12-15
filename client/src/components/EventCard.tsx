@@ -1,7 +1,7 @@
 import React from 'react';
 import { EventItem } from '../types';
 import { StatusBadge, TypeBadge } from './Badge';
-import { Calendar, Check, Edit3 } from 'lucide-react';
+import { Calendar, Check, Edit3, XCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -10,6 +10,7 @@ interface EventCardProps {
   onSelect: (event: EventItem) => void;
   onRegister?: (event: EventItem) => void;
   onEdit?: (event: EventItem) => void;
+  onCancel?: (event: EventItem) => void;
   isRegistered?: boolean;
 }
 
@@ -18,10 +19,11 @@ export const EventCard: React.FC<EventCardProps> = ({
   onSelect,
   onRegister,
   onEdit,
+  onCancel,
   isRegistered = false,
 }) => {
   const { isAdmin } = useAuth();
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const startDate = new Date(event.startTime);
   const formattedDate = startDate.toLocaleDateString('en-US', {
     month: 'short',
@@ -72,11 +74,17 @@ export const EventCard: React.FC<EventCardProps> = ({
       </div>
 
       {/* Action Buttons */}
-      <div className="px-5 py-3 bg-[var(--surface-alt)]/50 border-t border-[var(--border)] grid grid-cols-2 gap-2.5">
+      <div
+        className={`px-5 py-3 bg-[var(--surface-alt)]/50 border-t border-[var(--border)] ${
+          isAdmin && onCancel ? 'flex items-center gap-2' : 'grid grid-cols-2 gap-2.5'
+        }`}
+      >
         <button
           type="button"
           onClick={() => onSelect(event)}
-          className="btn-secondary text-xs py-2 px-3 w-full text-center truncate rounded-[6px]"
+          className={`btn-secondary text-xs py-2 px-2.5 text-center truncate rounded-[6px] ${
+            isAdmin && onCancel ? 'flex-1 min-w-0' : 'w-full'
+          }`}
         >
           {t('Details')}
         </button>
@@ -85,7 +93,9 @@ export const EventCard: React.FC<EventCardProps> = ({
           <button
             type="button"
             disabled
-            className="text-xs py-2 px-3 w-full text-center truncate rounded-[6px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none"
+            className={`text-xs py-2 px-2.5 text-center truncate rounded-[6px] font-medium bg-[var(--surface-alt)] text-[var(--muted)] border border-[var(--border)] cursor-not-allowed select-none ${
+              isAdmin && onCancel ? 'flex-1 min-w-0' : 'w-full'
+            }`}
           >
             {t('Closed')}
           </button>
@@ -110,7 +120,9 @@ export const EventCard: React.FC<EventCardProps> = ({
           <button
             type="button"
             onClick={() => (onEdit ? onEdit(event) : onSelect(event))}
-            className="btn-primary text-xs py-2 px-3 w-full text-center truncate rounded-[6px] font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+            className={`btn-primary text-xs py-2 px-2.5 text-center truncate rounded-[6px] font-medium flex items-center justify-center gap-1.5 cursor-pointer ${
+              onCancel ? 'flex-1 min-w-0' : 'w-full'
+            }`}
           >
             <Edit3 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
             <span className="truncate">{t('Edit', 'Edit')}</span>
@@ -122,6 +134,18 @@ export const EventCard: React.FC<EventCardProps> = ({
             className="btn-primary text-xs py-2 px-3 w-full text-center truncate rounded-[6px]"
           >
             {t('View')}
+          </button>
+        )}
+
+        {isAdmin && onCancel && (
+          <button
+            type="button"
+            onClick={() => onCancel(event)}
+            className="shrink-0 text-xs py-2 px-2.5 rounded-[6px] font-medium border border-[var(--status-rejected-text)]/35 bg-[var(--status-rejected-bg)]/50 text-[var(--status-rejected-text)] hover:bg-[var(--status-rejected-bg)] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            title={isBn ? 'ইভেন্ট বাতিল করুন' : 'Cancel Event'}
+          >
+            <XCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
+            <span>{isBn ? 'বাতিল' : 'Cancel'}</span>
           </button>
         )}
       </div>

@@ -8,6 +8,7 @@ import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { EditEventModal } from '../components/EditEventModal';
+import { CancelEventModal } from '../components/CancelEventModal';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Calendar, CheckCircle2, X } from 'lucide-react';
 
@@ -33,6 +34,7 @@ export const EventsPage: React.FC = () => {
   // Modals
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
+  const [cancellingEvent, setCancellingEvent] = useState<EventItem | null>(null);
   const [ticketModalData, setTicketModalData] = useState<any | null>(null);
 
   useEffect(() => {
@@ -358,6 +360,7 @@ export const EventsPage: React.FC = () => {
                       onSelect={setSelectedEvent}
                       onRegister={isAdmin ? undefined : handleRegister}
                       onEdit={isAdmin ? setEditingEvent : undefined}
+                      onCancel={isAdmin ? setCancellingEvent : undefined}
                     />
                   ))}
                 </div>
@@ -399,6 +402,7 @@ export const EventsPage: React.FC = () => {
                       onSelect={setSelectedEvent}
                       onRegister={isAdmin ? undefined : handleRegister}
                       onEdit={isAdmin ? setEditingEvent : undefined}
+                      onCancel={isAdmin ? setCancellingEvent : undefined}
                     />
                   ))}
                 </div>
@@ -424,6 +428,17 @@ export const EventsPage: React.FC = () => {
           event={editingEvent}
           onClose={() => setEditingEvent(null)}
           onSuccess={loadData}
+        />
+      )}
+
+      {cancellingEvent && (
+        <CancelEventModal
+          event={cancellingEvent}
+          onClose={() => setCancellingEvent(null)}
+          onSuccess={(deletedId) => {
+            setEvents((prev) => prev.filter((ev) => ev.id !== deletedId));
+            loadData();
+          }}
         />
       )}
 
