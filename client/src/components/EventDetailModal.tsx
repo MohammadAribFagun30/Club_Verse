@@ -4,6 +4,7 @@ import { EventItem } from '../types';
 import { StatusBadge, TypeBadge } from './Badge';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { getEventCoverImage } from '../utils/eventCover';
 import {
   X,
   Calendar,
@@ -77,6 +78,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   const isCompleted = event.status === 'COMPLETED' || isPast;
   const isApproved = event.status === 'APPROVED' && !isPast;
   const effectiveStatus = (event.status === 'APPROVED' && isPast) ? 'COMPLETED' : event.status;
+  const coverImage = getEventCoverImage(event);
 
   return createPortal(
     <div
@@ -90,6 +92,16 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="relative bg-[var(--surface)] text-[var(--text)] rounded-[10px] max-w-2xl w-full border border-[var(--border)] overflow-hidden cursor-default shadow-2xl"
       >
+        {/* Cover Image Banner */}
+        <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[var(--surface-alt)] border-b border-[var(--border)]">
+          <img
+            src={coverImage}
+            alt={event.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+        </div>
+
         {/* Header bar */}
         <div className="bg-[var(--surface-alt)] p-5 border-b border-[var(--border)] relative">
           <button

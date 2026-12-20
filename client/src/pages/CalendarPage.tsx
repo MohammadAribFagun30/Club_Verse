@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { TicketPassModal } from '../components/TicketPassModal';
+import { getEventCoverImage } from '../utils/eventCover';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Check } from 'lucide-react';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -398,16 +399,24 @@ export const CalendarPage: React.FC = () => {
                   key={ev.id}
                   type="button"
                   onClick={() => setSelectedEvent(ev)}
-                  className="card-hover-lift text-left bg-[var(--surface)] rounded-[8px] border border-[var(--border)] p-3.5 flex items-center justify-between gap-3 cursor-pointer"
+                  className="card-hover-lift text-left bg-[var(--surface)] rounded-[8px] border border-[var(--border)] p-3 flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="min-w-0 space-y-1">
+                  <div className="w-24 h-16 rounded-[6px] overflow-hidden bg-[var(--surface-alt)] border border-[var(--border)] shrink-0">
+                    <img
+                      src={getEventCoverImage(ev)}
+                      alt={ev.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-[4px] border text-[10px] font-mono uppercase ${pillClass}`}
                       >
                         {ev.eventType}
                       </span>
-                      <span className="text-[11px] font-mono text-[var(--muted)]">
+                      <span className="text-[11px] font-mono text-[var(--muted)] truncate">
                         {dateText} • {timeText}
                       </span>
                     </div>

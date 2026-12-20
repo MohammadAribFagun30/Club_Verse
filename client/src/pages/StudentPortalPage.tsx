@@ -8,6 +8,7 @@ import { StatusBadge } from '../components/Badge';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { FeedbackModal } from '../components/FeedbackModal';
 import { CertificateModal } from '../components/CertificateModal';
+import { getEventCoverImage } from '../utils/eventCover';
 import {
   Ticket,
   Award,
@@ -236,11 +237,30 @@ export const StudentPortalPage: React.FC = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {activePasses.map((reg) => (
+              {activePasses.map((reg) => {
+                const coverImage = getEventCoverImage({
+                  id: reg.event?.id ?? reg.eventId,
+                  title: reg.event?.title || 'Campus Event',
+                  eventType: reg.event?.eventType,
+                  club: reg.event?.club,
+                });
+
+                return (
                 <div
                   key={reg.id}
-                  className="card-hover-lift bg-[var(--surface)] rounded-[8px] p-5 border border-[var(--border)] flex flex-col justify-between space-y-3"
+                  className="card-hover-lift bg-[var(--surface)] rounded-[8px] border border-[var(--border)] overflow-hidden flex flex-col justify-between"
                 >
+                  <div className="relative h-32 w-full overflow-hidden bg-[var(--surface-alt)] border-b border-[var(--border)]">
+                    <img
+                      src={coverImage}
+                      alt={reg.event?.title || 'Campus Event'}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                  </div>
+
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-semibold text-[var(--primary)] bg-[var(--surface-alt)] px-2 py-0.5 rounded-[4px] border border-[var(--border)]">
@@ -313,8 +333,10 @@ export const StudentPortalPage: React.FC = () => {
                       </span>
                     )}
                   </div>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -352,11 +374,30 @@ export const StudentPortalPage: React.FC = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {eligibleForFeedback.map((reg) => (
+              {eligibleForFeedback.map((reg) => {
+                const coverImage = getEventCoverImage({
+                  id: reg.event?.id ?? reg.eventId,
+                  title: reg.event?.title || 'Campus Event',
+                  eventType: reg.event?.eventType,
+                  club: reg.event?.club,
+                });
+
+                return (
                 <div
                   key={reg.id}
-                  className="bg-[var(--surface)] p-5 rounded-[8px] border border-[var(--border)] flex flex-col justify-between space-y-3 card-blue-shadow-static"
+                  className="bg-[var(--surface)] rounded-[8px] border border-[var(--border)] overflow-hidden flex flex-col justify-between card-blue-shadow-static"
                 >
+                  <div className="relative h-32 w-full overflow-hidden bg-[var(--surface-alt)] border-b border-[var(--border)]">
+                    <img
+                      src={coverImage}
+                      alt={reg.event?.title || 'Campus Event'}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                  </div>
+
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div>
                     <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#2E6B4D]/10 text-[#2E6B4D] text-[10px] font-mono font-medium mb-1">
                       COMPLETED
@@ -382,8 +423,10 @@ export const StudentPortalPage: React.FC = () => {
                     <Star className="w-3.5 h-3.5" strokeWidth={1.5} />
                     {t('Submit Anonymous Rating') || 'Submit Anonymous Rating'}
                   </button>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -407,12 +450,29 @@ export const StudentPortalPage: React.FC = () => {
               {participatedRegistrations.map((reg) => {
                 const hasFeedback = submittedFeedbackEventIds.has(reg.eventId);
                 const hasCertificate = !!reg.certificate;
+                const coverImage = getEventCoverImage({
+                  id: reg.event?.id ?? reg.eventId,
+                  title: reg.event?.title || 'Campus Event',
+                  eventType: reg.event?.eventType,
+                  club: reg.event?.club,
+                });
 
                 return (
                   <div
                     key={reg.id}
-                    className="card-hover-lift bg-[var(--surface)] rounded-[8px] p-5 border border-[var(--border)] flex flex-col justify-between space-y-3"
+                    className="card-hover-lift bg-[var(--surface)] rounded-[8px] border border-[var(--border)] overflow-hidden flex flex-col justify-between"
                   >
+                    <div className="relative h-32 w-full overflow-hidden bg-[var(--surface-alt)] border-b border-[var(--border)]">
+                      <img
+                        src={coverImage}
+                        alt={reg.event?.title || 'Campus Event'}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                    </div>
+
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-semibold text-[var(--primary)] bg-[var(--surface-alt)] px-2 py-0.5 rounded-[4px] border border-[var(--border)]">
@@ -517,6 +577,7 @@ export const StudentPortalPage: React.FC = () => {
                           </div>
                         )}
                       </div>
+                    </div>
                     </div>
                   </div>
                 );

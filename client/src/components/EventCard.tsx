@@ -4,6 +4,7 @@ import { StatusBadge, TypeBadge } from './Badge';
 import { Calendar, Check, CheckCircle2, Edit3, XCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { getEventCoverImage } from '../utils/eventCover';
 
 interface EventCardProps {
   event: EventItem;
@@ -46,11 +47,27 @@ export const EventCard: React.FC<EventCardProps> = ({
   const isClosed = isCompleted || isPast || event.status === 'CANCELLED' || event.status === 'REJECTED';
   const effectiveStatus = (event.status === 'APPROVED' && isPast) ? 'COMPLETED' : event.status;
   const canAdminCancel = Boolean(isAdmin && onCancel && !isClosed);
+  const coverImage = getEventCoverImage(event);
 
   return (
     <div className="card-hover-lift bg-[var(--surface)] rounded-[8px] border border-[var(--border)] flex flex-col justify-between overflow-hidden">
-      {/* Header & Main Info: Name, Club, Date & Time */}
-      <div className="p-5 pb-4">
+      <div>
+        {/* Event Cover Thumbnail */}
+        <div
+          onClick={() => onSelect(event)}
+          className="relative h-36 w-full overflow-hidden bg-[var(--surface-alt)] border-b border-[var(--border)] cursor-pointer group"
+        >
+          <img
+            src={coverImage}
+            alt={event.title}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+        </div>
+
+        {/* Header & Main Info: Name, Club, Date & Time */}
+        <div className="p-5 pb-4">
         <div className="flex items-center justify-between gap-2 mb-3">
           <TypeBadge type={event.eventType} />
           <StatusBadge status={effectiveStatus} />
@@ -73,6 +90,7 @@ export const EventCard: React.FC<EventCardProps> = ({
         <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[var(--border)] text-xs font-mono text-[var(--muted)]">
           <Calendar className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" strokeWidth={1.5} />
           <span className="truncate">{formattedDate} • {formattedTime}</span>
+        </div>
         </div>
       </div>
 
